@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "required_features": [
+    "cadgit.material-library.v1"
+  ],
+  "id": "assetrev_0d9ae9d3667445da",
+  "asset_id": "asset_d41314c25d60428a",
+  "kind": "image",
+  "revision_number": 1,
+  "label": "park aerial",
+  "created_at": "2026-11-09T02:08:24.346658Z",
+  "parents": [],
+  "dependencies": [],
+  "provenance": {
+    "provider": "City of Toronto",
+    "source_url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2025_color_8cm/MapServer",
+    "license": {
+      "name": "Open Government Licence \u2013 Toronto"
+    },
+    "import_path": "/Users/r2d2/Desktop/le-boat/studies/love-park/data/raw/park_ortho_2025.jpg"
+  },
+  "definition": {},
+  "tags": [],
+  "change_note": "",
+  "entry_layer": "payload/park_ortho_2025.jpg",
+  "files": [
+    {
+      "path": "payload/park_ortho_2025.jpg",
+      "sha256": "08cee696b5ae141b535770051163d8ad266d264e43791f9faa2cd700bbdd8611",
+      "bytes": 2122718
+    }
+  ]
+}

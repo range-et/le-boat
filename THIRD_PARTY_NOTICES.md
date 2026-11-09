@@ -18,3 +18,11 @@ System font fallbacks remain available if that service is unavailable.
 Their code is not included in this repository.
 Check their licenses when installing or distributing them.
 See the [tool plan](project/tools-and-optimization.md) for reference revisions and pending setup work.
+
+## Love Park environment data
+
+The local Blender study uses City of Toronto massing and aerial imagery, with OpenStreetMap data.
+Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).
+© OpenStreetMap contributors. OSM data is available under [ODbL 1.0](https://www.openstreetmap.org/copyright).
+See the [scene source notes](studies/love-park/SOURCES.md) for files, attribution and approximation details.
+These source licenses remain separate from the project's noncommercial terms.

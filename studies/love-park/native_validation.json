@@ -1,0 +1,33 @@
+{
+  "complete_scene": {
+    "Love Park \u2014 render": {
+      "meshes": 1148,
+      "faces": 789695,
+      "unit_scale": 1.0
+    },
+    "Love Park \u2014 wind geometry": {
+      "meshes": 1166,
+      "faces": 33114,
+      "unit_scale": 1.0
+    }
+  },
+  "packed_images": [
+    {
+      "name": "context_ortho_2025.jpg",
+      "packed": true,
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "name": "park_ortho_2025.jpg",
+      "packed": true,
+      "size": [
+        3072,
+        3072
+      ]
+    }
+  ],
+  "wind_only_scene_count": 1
+}

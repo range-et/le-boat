@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cad-git": {
+      "command": "/Users/r2d2/Desktop/git-cad/.venv/bin/python",
+      "args": [
+        "-m",
+        "cadgit.cli",
+        "--project",
+        "/Users/r2d2/Desktop/le-boat/studies/love-park",
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "snap_e1fd2d1eb418475e",
+  "source": "blender",
+  "branch": "main",
+  "parent": null,
+  "created_at": "2026-11-09T01:57:16.421664Z",
+  "label": "Love Park render environment v001 \u2014 Blender export",
+  "trigger": "ingest",
+  "entry_layer": "scene.usdz",
+  "files": [
+    {
+      "path": "scene.usdz",
+      "sha256": "9f8618274ab683790311d123fa8eb99647fb0bf735eb7b98ad4151b654774e6a",
+      "bytes": 68991287
+    }
+  ],
+  "metadata": {
+    "native_materials": {},
+    "native_materials_by_prim": {}
+  },
+  "warnings": [],
+  "committed_at": "2026-11-09T01:57:16.793260Z",
+  "commit_sequence": 1,
+  "_directory": "/Users/r2d2/Desktop/le-boat/studies/love-park/history/sources/blender/2026-11-09T01-57-16.421664Z_snap_e1fd2d1eb418475e"
+}

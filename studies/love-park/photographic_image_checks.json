@@ -1,0 +1,29 @@
+[
+  {
+    "file": "renders/photographic/01_across_the_pond.png",
+    "size": [
+      2560,
+      1600
+    ],
+    "bytes": 17994769,
+    "sha256": "7929f9644807437d85fe9e4461f67f91fda25d74a4eb9c0295f8d145988d6d55"
+  },
+  {
+    "file": "renders/photographic/02_park_in_the_city.png",
+    "size": [
+      2560,
+      1707
+    ],
+    "bytes": 20660553,
+    "sha256": "d4bd2086de4afb3ffce9463e5d34b5b9867a59e6dc820a6cc100b742b1413e3f"
+  },
+  {
+    "file": "renders/photographic/03_red_glass_and_water.png",
+    "size": [
+      2560,
+      1707
+    ],
+    "bytes": 17414050,
+    "sha256": "c7531823643748d0443c56a8afbd5be98f358e8ba7626754b267dccf2e9c8227"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "snap_59d07a9576ac4de0",
+  "source": "blender",
+  "branch": "render",
+  "parent": "snap_a9e7f98713494547",
+  "created_at": "2026-11-09T02:09:04.311221Z",
+  "label": "Love Park render v004 \u2014 exposure-checked daylight scene",
+  "trigger": "ingest",
+  "entry_layer": "scene.usdz",
+  "files": [
+    {
+      "path": "scene.usdz",
+      "sha256": "ecb5fa3dd809b8896fddbcc3c843736b38337ed89b0b6490324cdc5250f72aa3",
+      "bytes": 73536508
+    }
+  ],
+  "metadata": {
+    "native_materials": {},
+    "native_materials_by_prim": {}
+  },
+  "warnings": [],
+  "committed_at": "2026-11-09T02:09:04.882699Z",
+  "commit_sequence": 6
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "snap_7b6d97130e2a48e3",
+  "source": "blender",
+  "branch": "render",
+  "parent": "snap_59d07a9576ac4de0",
+  "created_at": "2026-11-09T02:29:14.404232Z",
+  "label": "Cycles photographic studies v009 \u2014 composed views and mosaic detail",
+  "trigger": "ingest",
+  "entry_layer": "scene.usdz",
+  "files": [
+    {
+      "path": "scene.usdz",
+      "sha256": "f3d20875f97fca08af663393832255c0383796b7fb736cc0c4bed5534b411d07",
+      "bytes": 75464955
+    }
+  ],
+  "metadata": {
+    "native_materials": {},
+    "native_materials_by_prim": {}
+  },
+  "warnings": [],
+  "committed_at": "2026-11-09T02:29:14.747862Z",
+  "commit_sequence": 7
+}

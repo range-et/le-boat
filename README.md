@@ -6,8 +6,9 @@ The project is collaborative, and ideas and contributions are welcome.
 
 ## Where things stand
 
-The project is at the brief and research stage.
+The boat is at the brief and research stage.
 The website and initial notes are in place.
+The first [Love Park Blender environment](studies/love-park/README.md) and [Cycles render shots](studies/love-park/PHOTOGRAPHIC_SHOTS.md) are complete.
 Boat CAD, prints, simulations and water tests are still ahead.
 
 ## The build
@@ -61,3 +62,9 @@ The pinned files and MIT license are in `docs/assets/monad/`.
 5. Open `http://localhost:8000`.
 
 Pushes to `main` build and deploy the site through GitHub Actions.
+
+## CAD and render storage
+
+Install Git LFS before checking out the large assets.
+The final Blender files, renders and CAD-GIT packages use LFS with binary merge rules.
+See the [storage notes](studies/love-park/STORAGE.md) for file scope and integrity checks.

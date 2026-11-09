@@ -2,3 +2,33 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Local geographic source downloads and rejected conversion intermediates.
+studies/love-park/data/raw/
+studies/love-park/data/processed/city_*.geojson
+studies/love-park/data/processed/city_meshes_3d.json
+studies/love-park/data/processed/environment_geometry.json
+studies/love-park/build.log
+studies/love-park/refine.log
+studies/love-park/repair.log
+studies/love-park/source/preserved-ui-session/
+studies/love-park/finalize.log
+studies/love-park/native_validation.log
+studies/love-park/wind_document_validation.log
+studies/love-park/photo_studies*.log
+studies/love-park/photographic_final*.log
+studies/love-park/photo_export.log
+
+# Intermediate native files and duplicate exchange exports remain local.
+# Immutable CAD-GIT history and registered assets remain versioned.
+studies/love-park/source/*
+!studies/love-park/source/love_park_environment_v004.blend
+!studies/love-park/source/love_park_wind_v005.blend
+!studies/love-park/source/love_park_photographic_studies_v009.blend
+!studies/love-park/source/love_park_materials_v003.blend
+!studies/love-park/source/love_park_materials_v009.blend
+studies/love-park/exports/*.usdz
+studies/love-park/renders/*_v001.png
+studies/love-park/renders/*_v003.png
+!studies/love-park/renders/wind_geometry_v003.png
+studies/love-park/renders/photographic/previews/

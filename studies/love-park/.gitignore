@@ -1,0 +1,6 @@
+# CAD-GIT runtime only; history is durable
+.cadgit/
+*.blend1
+*.blend2
+*.3dmbak
+.DS_Store

@@ -1,0 +1,21 @@
+{
+  "appearance": {
+    "preview": {
+      "base_color": [
+        0.2,
+        0.34,
+        0.25
+      ],
+      "roughness": 0.11,
+      "metallic": 0
+    },
+    "native_graph": "assetrev_42cbfd2d1fcb4bf7",
+    "material_name": "Pond water \u2014 calm visual surface"
+  },
+  "documents": [
+    {
+      "revision_id": "assetrev_be64a622c052403f",
+      "note": "Visual approximation and source/licensing record. No engineering material properties supplied."
+    }
+  ]
+}

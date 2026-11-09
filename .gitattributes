@@ -1,0 +1,31 @@
+# Text files use LF. Binary and generated CAD assets retain their exact bytes.
+* text=auto eol=lf
+
+# LFS stores asset bytes. Binary merges require an explicit version choice.
+*.blend filter=lfs diff=lfs merge=binary -text
+*.3dm filter=lfs diff=lfs merge=binary -text
+*.gh filter=lfs diff=lfs merge=binary -text
+*.ghx filter=lfs diff=lfs merge=binary -text
+*.usdc filter=lfs diff=lfs merge=binary -text
+*.usdz filter=lfs diff=lfs merge=binary -text
+*.usd filter=lfs diff=lfs merge=binary -text
+*.usda filter=lfs diff=lfs merge=binary -text
+*.glb filter=lfs diff=lfs merge=binary -text
+*.gltf filter=lfs diff=lfs merge=binary -text
+*.fbx filter=lfs diff=lfs merge=binary -text
+*.stl filter=lfs diff=lfs merge=binary -text
+*.obj filter=lfs diff=lfs merge=binary -text
+*.mtl filter=lfs diff=lfs merge=binary -text
+*.ply filter=lfs diff=lfs merge=binary -text
+*.step filter=lfs diff=lfs merge=binary -text
+*.stp filter=lfs diff=lfs merge=binary -text
+*.iges filter=lfs diff=lfs merge=binary -text
+*.igs filter=lfs diff=lfs merge=binary -text
+*.zip filter=lfs diff=lfs merge=binary -text
+*.png filter=lfs diff=lfs merge=binary -text
+*.jpg filter=lfs diff=lfs merge=binary -text
+*.jpeg filter=lfs diff=lfs merge=binary -text
+*.tif filter=lfs diff=lfs merge=binary -text
+*.tiff filter=lfs diff=lfs merge=binary -text
+*.exr filter=lfs diff=lfs merge=binary -text
+*.hdr filter=lfs diff=lfs merge=binary -text

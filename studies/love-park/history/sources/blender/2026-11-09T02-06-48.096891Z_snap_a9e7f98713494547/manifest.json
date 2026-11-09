@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "snap_a9e7f98713494547",
+  "source": "blender",
+  "branch": "render",
+  "parent": "snap_e1fd2d1eb418475e",
+  "created_at": "2026-11-09T02:06:48.096891Z",
+  "label": "Love Park render v003 \u2014 modeled paving, vegetation and camera refinements",
+  "trigger": "ingest",
+  "entry_layer": "scene.usdz",
+  "files": [
+    {
+      "path": "scene.usdz",
+      "sha256": "9841e3046dfc1551bea0eefb88d8a0a9c8aff7084c3c3291fc1040024e221e5d",
+      "bytes": 73536473
+    }
+  ],
+  "metadata": {
+    "native_materials": {},
+    "native_materials_by_prim": {}
+  },
+  "warnings": [],
+  "committed_at": "2026-11-09T02:06:48.496320Z",
+  "commit_sequence": 4
+}

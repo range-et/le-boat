@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "2026-11-09T02-10-06.973429Z_evt_a2e460315b154426",
+  "created_at": "2026-11-09T02:10:06.973453Z",
+  "kind": "record_committed",
+  "data": {
+    "id": "assetrev_4f259d5b984f42c7",
+    "path": "library/revisions/assetrev_4f259d5b984f42c7"
+  }
+}

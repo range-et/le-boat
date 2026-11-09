@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "snap_38cac80c8cac4f15",
+  "source": "blender",
+  "branch": "wind",
+  "parent": "snap_4f9c602bd8c74851",
+  "created_at": "2026-11-09T02:06:49.560036Z",
+  "label": "Love Park wind v003 \u2014 closed blocks and target display",
+  "trigger": "ingest",
+  "entry_layer": "scene.usdz",
+  "files": [
+    {
+      "path": "scene.usdz",
+      "sha256": "d76098bfe962b2a63adf19db739b23a1adf817ba641e6749e261cdf76d528aa3",
+      "bytes": 1984892
+    }
+  ],
+  "metadata": {
+    "native_materials": {},
+    "native_materials_by_prim": {}
+  },
+  "warnings": [],
+  "committed_at": "2026-11-09T02:06:49.660911Z",
+  "commit_sequence": 5,
+  "_directory": "/Users/r2d2/Desktop/le-boat/studies/love-park/history/sources/blender/2026-11-09T02-06-49.560036Z_snap_38cac80c8cac4f15"
+}

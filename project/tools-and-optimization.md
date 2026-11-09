@@ -5,8 +5,8 @@ Updated November 8, 2026.
 ## CAD
 
 I’m using Rhino, Grasshopper and Blender for geometry, with [git-cad](https://github.com/range-et/git-cad) for CAD management.
-The git-cad project is in specification/prototype development.
-Its setup for this boat remains pending.
+git-cad is initialized for the Love Park environment, with separate render and wind branches.
+The history contains Blender USD exports. Live save hooks remain disconnected.
 Reference revision: [97b8143](https://github.com/range-et/git-cad/tree/97b81437a5142bcb9dba4cdee71a97eb93bab12c).
 
 ## Print preparation

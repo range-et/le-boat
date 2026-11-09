@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "project_47378e8b851548b6",
+  "name": "Le Boat \u2014 Love Park environment",
+  "sources": [
+    "rhino",
+    "blender"
+  ],
+  "material_policy": "native_asset_with_portable_fallback",
+  "branches": {
+    "blender": {
+      "main": {
+        "base": null
+      },
+      "render": {
+        "base": "snap_e1fd2d1eb418475e"
+      }
+    }
+  },
+  "active_branches": {
+    "blender": "render"
+  }
+}

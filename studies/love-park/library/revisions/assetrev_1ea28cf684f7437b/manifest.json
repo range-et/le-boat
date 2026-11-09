@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "required_features": [
+    "cadgit.material-library.v1"
+  ],
+  "id": "assetrev_1ea28cf684f7437b",
+  "asset_id": "asset_5a1e1b5bf85f417a",
+  "kind": "document",
+  "revision_number": 1,
+  "label": "Cycles photographic camera and lighting settings",
+  "created_at": "2026-11-09T02:30:03.963661Z",
+  "parents": [],
+  "dependencies": [],
+  "provenance": {
+    "provider": "Le Boat",
+    "license": {
+      "name": "CC BY-NC-SA 4.0"
+    },
+    "import_path": "/Users/r2d2/Desktop/le-boat/studies/love-park/photographic_shots.json"
+  },
+  "definition": {},
+  "tags": [],
+  "change_note": "",
+  "entry_layer": "payload/photographic_shots.json",
+  "files": [
+    {
+      "path": "payload/photographic_shots.json",
+      "sha256": "537b6fe641fb336aed2acf65d9b2c16b22a3bbd10ee658184c5663129d034b58",
+      "bytes": 2379
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "2026-11-09T02-29-15.059812Z_evt_f9519c9cb4e14710",
+  "created_at": "2026-11-09T02:29:15.059852Z",
+  "kind": "record_committed",
+  "data": {
+    "id": "snap_7b6d97130e2a48e3",
+    "path": "history/sources/blender/2026-11-09T02-29-14.404232Z_snap_7b6d97130e2a48e3"
+  }
+}

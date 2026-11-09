@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "snap_4f9c602bd8c74851",
+  "source": "blender",
+  "branch": "wind",
+  "parent": "snap_17486ee3cf8d433f",
+  "created_at": "2026-11-09T02:00:40.629737Z",
+  "label": "Wind geometry v002 \u2014 1164 closed blocks, courtyard repair",
+  "trigger": "ingest",
+  "entry_layer": "scene.usdz",
+  "files": [
+    {
+      "path": "scene.usdz",
+      "sha256": "ffddaa66e98678e1544aaa0d5ca063c4723712734be08eb31ded6b3d7abd930e",
+      "bytes": 1985085
+    }
+  ],
+  "metadata": {
+    "native_materials": {},
+    "native_materials_by_prim": {}
+  },
+  "warnings": [],
+  "committed_at": "2026-11-09T02:00:40.688077Z",
+  "commit_sequence": 3
+}

@@ -1,0 +1,25 @@
+{
+  "render_objects": 44,
+  "render_vertices": 632118,
+  "render_faces": 557322,
+  "wind_blocks": 1164,
+  "pond_area_m2": 1696.5505443559077,
+  "pond_bounds_m": [
+    -28.513363677635404,
+    -23.359593295775,
+    25.13125315097524,
+    22.14570939129999
+  ],
+  "warnings": [],
+  "georeference": {
+    "origin_lonlat": [
+      -79.37982,
+      43.64073
+    ],
+    "crs": "+proj=aeqd +lat_0=43.64073 +lon_0=-79.37982 +datum=WGS84 +units=m +type=crs",
+    "axes": "X east, Y north, Z up",
+    "units": "m",
+    "ground_datum": "flat local ground at Z=0; no surveyed terrain elevations",
+    "context_radius_m": 1100
+  }
+}

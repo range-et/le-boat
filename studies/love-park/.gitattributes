@@ -1,0 +1,5 @@
+# Keep native CAD rules consistent with the repository LFS policy.
+*.3dm filter=lfs diff=lfs merge=binary -text
+*.blend filter=lfs diff=lfs merge=binary -text
+*.usdc filter=lfs diff=lfs merge=binary -text
+*.usdz filter=lfs diff=lfs merge=binary -text

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "2026-11-09T02-13-02.712823Z_evt_b9b2a5d6442d4c11",
+  "created_at": "2026-11-09T02:13:02.713249Z",
+  "kind": "branch_selected",
+  "data": {
+    "source": "blender",
+    "name": "render",
+    "base": "snap_e1fd2d1eb418475e"
+  }
+}

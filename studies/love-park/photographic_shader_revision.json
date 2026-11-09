@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "required_features": [
+    "cadgit.material-library.v1"
+  ],
+  "id": "assetrev_386eb50909704c83",
+  "asset_id": "asset_6b32858ada2046fb",
+  "kind": "shader",
+  "revision_number": 2,
+  "label": "Love Park shader library \u2014 photographic mosaic detail",
+  "created_at": "2026-11-09T02:30:03.814757Z",
+  "parents": [
+    {
+      "revision_id": "assetrev_42cbfd2d1fcb4bf7",
+      "role": "previous"
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "provider": "Le Boat",
+    "source_url": "https://github.com/range-et/le-boat",
+    "license": {
+      "name": "CC BY-NC-SA 4.0 for original visual assets; source image licenses retained"
+    },
+    "import_path": "/Users/r2d2/Desktop/le-boat/studies/love-park/source/love_park_materials_v009.blend"
+  },
+  "definition": {},
+  "tags": [],
+  "change_note": "Adds modeled mosaic appearance for the Cycles photographic studies.",
+  "entry_layer": "payload/love_park_materials_v009.blend",
+  "files": [
+    {
+      "path": "payload/love_park_materials_v009.blend",
+      "sha256": "ad6c641a08d466e5af6dc3d869fab7c0f4db265865a35d9d1e1fc0526debd13d",
+      "bytes": 8424416
+    }
+  ],
+  "_directory": "/Users/r2d2/Desktop/le-boat/studies/love-park/library/revisions/assetrev_386eb50909704c83"
+}

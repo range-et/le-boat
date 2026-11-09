@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "schema_minor": 0,
+  "required_features": [],
+  "extensions": {},
+  "id": "snap_17486ee3cf8d433f",
+  "source": "blender",
+  "branch": "wind",
+  "parent": null,
+  "created_at": "2026-11-09T01:59:12.138123Z",
+  "label": "Wind geometry v001 \u2014 initial preparation, one point-touching courtyard",
+  "trigger": "ingest",
+  "entry_layer": "scene.usdz",
+  "files": [
+    {
+      "path": "scene.usdz",
+      "sha256": "d8b78b4d72ed00eee6574d024d962e817b75fd80281573617a02342a74287af7",
+      "bytes": 1984573
+    }
+  ],
+  "metadata": {
+    "native_materials": {},
+    "native_materials_by_prim": {}
+  },
+  "warnings": [],
+  "committed_at": "2026-11-09T01:59:12.214561Z",
+  "commit_sequence": 2
+}

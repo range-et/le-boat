@@ -1,0 +1,107 @@
+{
+  "project_root": "/Users/r2d2/Desktop/le-boat/studies/love-park",
+  "cadgit_executable": "/Users/r2d2/Desktop/git-cad/.venv/bin/cad-git",
+  "source_app": "Blender 5.2.3 LTS",
+  "render_snapshot": "snap_59d07a9576ac4de0",
+  "render_branch": "render",
+  "wind_snapshot": "snap_38cac80c8cac4f15",
+  "wind_branch": "wind",
+  "main_selected": false,
+  "live_save_hooks": false,
+  "assets": {
+    "park_aerial": {
+      "asset_id": "asset_d41314c25d60428a",
+      "revision_id": "assetrev_0d9ae9d3667445da"
+    },
+    "context_aerial": {
+      "asset_id": "asset_551a881a8ba2462d",
+      "revision_id": "assetrev_fd21406fa0e04f36"
+    },
+    "native_shader_graphs": {
+      "asset_id": "asset_6b32858ada2046fb",
+      "revision_id": "assetrev_42cbfd2d1fcb4bf7"
+    },
+    "source_notes": {
+      "asset_id": "asset_d4cba8a2ab114e74",
+      "revision_id": "assetrev_be64a622c052403f"
+    }
+  },
+  "materials": {
+    "water": {
+      "asset_id": "asset_00c90cdb4f0f4c9f",
+      "revision_id": "assetrev_4f259d5b984f42c7"
+    },
+    "paving": {
+      "asset_id": "asset_418836f9286b4173",
+      "revision_id": "assetrev_0183e526815849b7"
+    }
+  },
+  "unknown_physical_properties": "No engineering material properties were supplied. Appearance assets do not establish CFD material suitability.",
+  "files": {
+    "source/love_park_environment_v004.blend": {
+      "bytes": 39873647,
+      "sha256": "3cbdf84eaf0167152d599ba66e7a6ef6cb76aea909fbf23e89bd18ab1560e6cf"
+    },
+    "source/love_park_wind_v005.blend": {
+      "bytes": 9152751,
+      "sha256": "bbd8d4b9702f9f676b670d61293eec6ec9d2e629c670e7931b3d3e2c30aaf2c3"
+    },
+    "exports/wind_buildings.obj": {
+      "bytes": 1715677,
+      "sha256": "5771d93cce2f002049215b51ce1566d6cb4a3d67749ec5ec734947b371c942ad"
+    },
+    "exports/pond_target.obj": {
+      "bytes": 13714,
+      "sha256": "cadad48655f4611ccaaaeff6523f6c45ad5571d901f9a81e3187e447ad9cd291"
+    }
+  },
+  "checks": [
+    {
+      "id": "snap_59d07a9576ac4de0",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "snap_38cac80c8cac4f15",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "assetrev_0d9ae9d3667445da",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "assetrev_fd21406fa0e04f36",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "assetrev_42cbfd2d1fcb4bf7",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "assetrev_be64a622c052403f",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "assetrev_4f259d5b984f42c7",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "assetrev_0183e526815849b7",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "wind_geometry": {
+    "objects": 1164,
+    "vertices": 24902,
+    "faces": 32805,
+    "open_objects": 0
+  },
+  "sources": "See SOURCES.md for source URLs, dates, licenses and approximation notes."
+}
