@@ -1,0 +1,66 @@
+{
+  "scope": "Fresh source-level preflight only. No new solver or Rhino run.",
+  "checks": {
+    "neutral_cropped_building": {
+      "accepted": true,
+      "result": {
+        "valid": true,
+        "case_hash": "78703c2f05ba46b16d101b42d7a6c9ba8d3d12e5f3c34abcb2f5a94f3628bd63",
+        "shape": [
+          12,
+          12,
+          12
+        ],
+        "tau": 0.5000002598076211,
+        "reynolds": 4000000.0,
+        "estimated_peak_mb": 3.005859375,
+        "time_step_seconds": 0.005773502691896258,
+        "boundary_plan": {
+          "method": "shifted-links-v1",
+          "body_links": 208,
+          "external_links": 1369,
+          "ownership": "one writer per incoming link; halo solids before exterior, then ground/lid",
+          "nonreflecting": false
+        },
+        "numerical_scaling": {
+          "time_step_seconds": 0.005773502691896259,
+          "tau": 0.5000002598076211,
+          "tau_minus_half": 2.5980762113533167e-07,
+          "tau_fp32": 0.5000002384185791,
+          "tau_minus_half_fp32": 2.384185791015625e-07,
+          "relative_margin_rounding_error": 0.08232646117269897,
+          "fp32_rounds_to_half": false,
+          "production_supported": false,
+          "policy": "hawa-fp32-relaxation-v1",
+          "qualification": "scaling only; no turbulence or wall-model validation"
+        },
+        "neutral_model": {
+          "method": "shifted-regularized-sgs-v1",
+          "storage": "g=f-w",
+          "experimental": true,
+          "wall_location": "half cell below/above first/last Z lattice plane",
+          "height_m": 12.0,
+          "atmospheric_validation": false,
+          "limits": "external flow; stationary halo-classified bodies, planar rough floor, velocity/open faces; no mapped series, curved links or refinement"
+        }
+      }
+    },
+    "neutral_with_imported_parent": {
+      "accepted": false,
+      "error": "Neutral precursor does not support boundary_field"
+    }
+  },
+  "source_sha256": {
+    "src/hawa/neutral.py": "39443d915eb6110b65e4c0a2dc52042a7185fba5bbee7048fde33398292fdaec",
+    "src/hawa/neutral_external.py": "55e385d037e1862ec27bf0ffb8ed07a58414d3a642a666bcde1714e80dd37ad2",
+    "src/hawa/quality.py": "729d6e724d448d89f046c7013811fd834022ab3355232debcbabff46f1bcd64d",
+    "src/hawa/plugin.py": "dda2c76e48d6d45a7b5d253a80fa907ec07dcf417f10b260bef1af3cab641567",
+    "docs/verification-neutral-coupling.json": "baaf6e7cb4bdfe4f55eb6b24be701ccc6a36b3cb9fb8459ce821799b92ec6b01"
+  },
+  "installed_python_matches_reviewed": {
+    "neutral.py": true,
+    "neutral_external.py": true,
+    "quality.py": true,
+    "plugin.py": true
+  }
+}

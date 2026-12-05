@@ -1,0 +1,134 @@
+{
+  "status": "blocked by missing boundary-field import and parent-flow quality",
+  "axes": "X east, Y north, Z up; bounds below describe west-to-east flow only",
+  "source_geometry_sha256": "5771d93cce2f002049215b51ce1566d6cb4a3d67749ec5ec734947b371c942ad",
+  "source_geometry_bounds_m": [
+    [
+      -1111.616699,
+      -408.571075,
+      0.0
+    ],
+    [
+      1067.254639,
+      1120.823486,
+      443.0
+    ]
+  ],
+  "maximum_source_building_height_m": 443.0,
+  "domains": [
+    {
+      "name": "city",
+      "status": "proposed, not simulated",
+      "origin_m": [
+        -3326.616699,
+        -2623.571075,
+        0
+      ],
+      "requested_size_m": [
+        11038.871338,
+        5959.394561,
+        2658.0
+      ],
+      "cell_m": 64,
+      "shape": [
+        174,
+        95,
+        43
+      ],
+      "cells": 710790,
+      "estimated_hawa_peak_MiB": 515.1752471923828,
+      "fits_2_million_cell_limit": true,
+      "fits_default_1024_MiB_budget": true,
+      "actual_size_m": [
+        11072,
+        6016,
+        2688
+      ]
+    },
+    {
+      "name": "neighbourhood",
+      "status": "proposed, not simulated",
+      "origin_m": [
+        -240,
+        -240,
+        0
+      ],
+      "requested_size_m": [
+        480,
+        480,
+        300
+      ],
+      "cell_m": 4,
+      "shape": [
+        121,
+        121,
+        76
+      ],
+      "cells": 1112716,
+      "estimated_hawa_peak_MiB": 806.4881896972656,
+      "fits_2_million_cell_limit": true,
+      "fits_default_1024_MiB_budget": true,
+      "actual_size_m": [
+        480,
+        480,
+        300
+      ]
+    },
+    {
+      "name": "whole pond",
+      "status": "proposed, not simulated",
+      "origin_m": [
+        -45,
+        -40,
+        0
+      ],
+      "requested_size_m": [
+        90,
+        80,
+        16
+      ],
+      "cell_m": 0.5,
+      "shape": [
+        181,
+        161,
+        33
+      ],
+      "cells": 961653,
+      "estimated_hawa_peak_MiB": 696.9988632202148,
+      "fits_2_million_cell_limit": true,
+      "fits_default_1024_MiB_budget": true,
+      "actual_size_m": [
+        90.0,
+        80.0,
+        16.0
+      ]
+    }
+  ],
+  "outer_padding_assumption": "Initial envelope: 5H upstream/lateral/top clearance, 15H downstream, H=max retained height. Compare larger bounds. Not a validated case.",
+  "geometry_extent_limit": "Existing building data cover about 1.1 km radius. Wider-domain inflow terrain, roughness and omitted urban context need review.",
+  "child_domain_limit": "Child faces cut nearby buildings. The importer must transfer a consistent solid mask and avoid applying fluid inflow through walls.",
+  "field_transfer": "World-coordinate velocity components on all open faces, time, density/pressure reference, validity and solid masks, source case identity and interpolation metadata. Apply incoming data and suitable outgoing-flow treatment according to local flux direction.",
+  "pond_surface_model": "Rigid stationary surface for air-only study. Ground/water roughness assumptions need review. No waves or coupled water flow.",
+  "proposed_sample_heights_m": [
+    0.5,
+    1,
+    2,
+    4
+  ],
+  "inflow_requirements": "Choose and record reference speed/height, atmospheric profile, roughness, turbulence and direction. One-way nesting does not recover fluctuations absent from the parent.",
+  "comparisons_needed": [
+    "parent grid/domain/time sensitivity",
+    "boundary interpolation and net flux",
+    "child extent and grid sensitivity, including 0.25 m if supported",
+    "uniform-flow transfer and wall-boundary tests",
+    "stationary means and time-varying fields for wake/gust studies"
+  ],
+  "hawa_gaps": [
+    "No external graded-volume mesh import",
+    "One fixed interior 2:1 BGK patch only; cannot touch ground",
+    "No spatial or time-varying boundary-field import",
+    "Uniform +X inlet and fixed face types only",
+    "FP32 molecular-air viscosity limit remains on large parent cells"
+  ],
+  "current_pilot_disposition": "Rejected as pond-wind evidence and as a nested boundary source. Only two fluid sites lie over the pond at z=24 m. Local lattice Mach exceeds the intended low-Mach range."
+}

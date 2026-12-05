@@ -1,0 +1,35 @@
+[
+  {
+    "case": {
+      "name": "west-24m-nu001",
+      "wind_from_deg": 270,
+      "flow_angle_deg": 0,
+      "cell_m": 24,
+      "effective_viscosity_m2_s": 0.01,
+      "target_steps": 1500
+    },
+    "shape": [
+      71,
+      51,
+      26
+    ],
+    "included_buildings": 58,
+    "excluded_subgrid_buildings": 100,
+    "field_sha256": "e7fc9ac956fae3973b1f999f9fd208467aaa0f7c51704dd99fde91a6a22dbe53",
+    "snapshot_kind": "instantaneous",
+    "sample_height_m": 24,
+    "pond_fluid_sites": 2,
+    "near_pond_fluid_sites": 95,
+    "near_pond_speed_ratio_quantiles": [
+      0.33611859679222106,
+      0.7636243104934692,
+      1.4722533941268925
+    ],
+    "near_pond_reverse_flow_fraction": 0.4842105263157895,
+    "finite_fields": true,
+    "positive_density": true,
+    "maximum_local_lattice_mach": 0.4595226049423218,
+    "accepted_for_boundary_transfer": false,
+    "disposition": "Rejected pilot. Pond and building gaps are unresolved. The domain and inflow are unverified. Inspect local Mach before reuse."
+  }
+]

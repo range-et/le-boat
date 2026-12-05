@@ -1,0 +1,833 @@
+{
+  "case": {
+    "name": "west-24m-nu001",
+    "wind_from_deg": 270,
+    "flow_angle_deg": 0,
+    "cell_m": 24,
+    "effective_viscosity_m2_s": 0.01,
+    "target_steps": 1500
+  },
+  "gh_document_id": "e1aa1164-3fa1-4099-bb13-6accefe4afa9",
+  "rhino_serial": 268435457,
+  "included": [
+    {
+      "name": "building_355011_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 30.775
+    },
+    {
+      "name": "building_355013_0",
+      "above_ground_solid_sites": 5,
+      "height_m": 120.860001
+    },
+    {
+      "name": "building_355014_0",
+      "above_ground_solid_sites": 2,
+      "height_m": 32.32
+    },
+    {
+      "name": "building_355034_0",
+      "above_ground_solid_sites": 27,
+      "height_m": 47.970001
+    },
+    {
+      "name": "building_355035_0",
+      "above_ground_solid_sites": 30,
+      "height_m": 122.099998
+    },
+    {
+      "name": "building_355036_0",
+      "above_ground_solid_sites": 8,
+      "height_m": 60.5
+    },
+    {
+      "name": "building_355038_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 35.450001
+    },
+    {
+      "name": "building_355040_0",
+      "above_ground_solid_sites": 14,
+      "height_m": 181.300003
+    },
+    {
+      "name": "building_355041_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 160.399994
+    },
+    {
+      "name": "building_355043_0",
+      "above_ground_solid_sites": 20,
+      "height_m": 119.849998
+    },
+    {
+      "name": "building_355045_0",
+      "above_ground_solid_sites": 15,
+      "height_m": 136.089996
+    },
+    {
+      "name": "building_355046_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 155.320007
+    },
+    {
+      "name": "building_355048_0",
+      "above_ground_solid_sites": 8,
+      "height_m": 104.199997
+    },
+    {
+      "name": "building_355049_0",
+      "above_ground_solid_sites": 2,
+      "height_m": 47.869999
+    },
+    {
+      "name": "building_355053_0",
+      "above_ground_solid_sites": 8,
+      "height_m": 97
+    },
+    {
+      "name": "building_355054_0",
+      "above_ground_solid_sites": 2,
+      "height_m": 53
+    },
+    {
+      "name": "building_355055_0",
+      "above_ground_solid_sites": 1,
+      "height_m": 38
+    },
+    {
+      "name": "building_355057_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 234.399994
+    },
+    {
+      "name": "building_355058_0",
+      "above_ground_solid_sites": 24,
+      "height_m": 202.300003
+    },
+    {
+      "name": "building_355062_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 29
+    },
+    {
+      "name": "building_355063_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 227.300003
+    },
+    {
+      "name": "building_355064_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 233.300003
+    },
+    {
+      "name": "building_355065_0",
+      "above_ground_solid_sites": 4,
+      "height_m": 35.349998
+    },
+    {
+      "name": "building_355066_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 217.725006
+    },
+    {
+      "name": "building_355067_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 224.399994
+    },
+    {
+      "name": "building_355068_0",
+      "above_ground_solid_sites": 20,
+      "height_m": 139.350006
+    },
+    {
+      "name": "building_355070_0",
+      "above_ground_solid_sites": 18,
+      "height_m": 156.800003
+    },
+    {
+      "name": "building_355071_0",
+      "above_ground_solid_sites": 3,
+      "height_m": 24.799999
+    },
+    {
+      "name": "building_355074_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 224
+    },
+    {
+      "name": "building_355078_0",
+      "above_ground_solid_sites": 4,
+      "height_m": 98.105003
+    },
+    {
+      "name": "building_355079_0",
+      "above_ground_solid_sites": 24,
+      "height_m": 154.365005
+    },
+    {
+      "name": "building_355082_0",
+      "above_ground_solid_sites": 3,
+      "height_m": 89.900002
+    },
+    {
+      "name": "building_355085_0",
+      "above_ground_solid_sites": 14,
+      "height_m": 170.149994
+    },
+    {
+      "name": "building_355086_0",
+      "above_ground_solid_sites": 18,
+      "height_m": 158.899994
+    },
+    {
+      "name": "building_355087_0",
+      "above_ground_solid_sites": 12,
+      "height_m": 105.32
+    },
+    {
+      "name": "building_355088_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 84.099998
+    },
+    {
+      "name": "building_355090_0",
+      "above_ground_solid_sites": 15,
+      "height_m": 133
+    },
+    {
+      "name": "building_355091_0",
+      "above_ground_solid_sites": 1,
+      "height_m": 38.099998
+    },
+    {
+      "name": "building_355094_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 78.959999
+    },
+    {
+      "name": "building_355095_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 78.959999
+    },
+    {
+      "name": "building_355100_0",
+      "above_ground_solid_sites": 3,
+      "height_m": 93.470001
+    },
+    {
+      "name": "building_355101_0",
+      "above_ground_solid_sites": 8,
+      "height_m": 118.800003
+    },
+    {
+      "name": "building_355102_0",
+      "above_ground_solid_sites": 4,
+      "height_m": 110.400002
+    },
+    {
+      "name": "building_355103_0",
+      "above_ground_solid_sites": 14,
+      "height_m": 31
+    },
+    {
+      "name": "building_355105_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 43
+    },
+    {
+      "name": "building_355123_0",
+      "above_ground_solid_sites": 9,
+      "height_m": 25.700001
+    },
+    {
+      "name": "building_355125_0",
+      "above_ground_solid_sites": 20,
+      "height_m": 106.699997
+    },
+    {
+      "name": "building_355126_0",
+      "above_ground_solid_sites": 8,
+      "height_m": 112.300003
+    },
+    {
+      "name": "building_355127_0",
+      "above_ground_solid_sites": 24,
+      "height_m": 106.699997
+    },
+    {
+      "name": "building_355130_0",
+      "above_ground_solid_sites": 12,
+      "height_m": 111.199997
+    },
+    {
+      "name": "building_355131_0",
+      "above_ground_solid_sites": 8,
+      "height_m": 103.699997
+    },
+    {
+      "name": "building_355134_0",
+      "above_ground_solid_sites": 2,
+      "height_m": 25.299999
+    },
+    {
+      "name": "building_355135_0",
+      "above_ground_solid_sites": 3,
+      "height_m": 24.5
+    },
+    {
+      "name": "building_355140_0",
+      "above_ground_solid_sites": 24,
+      "height_m": 210.300003
+    },
+    {
+      "name": "building_355175_0",
+      "above_ground_solid_sites": 2,
+      "height_m": 67.699997
+    },
+    {
+      "name": "building_355177_0",
+      "above_ground_solid_sites": 6,
+      "height_m": 74.5
+    },
+    {
+      "name": "building_355181_0",
+      "above_ground_solid_sites": 3,
+      "height_m": 90.699997
+    },
+    {
+      "name": "building_355185_0",
+      "above_ground_solid_sites": 8,
+      "height_m": 102.900002
+    }
+  ],
+  "excluded_subgrid": [
+    {
+      "name": "building_137594_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 7.1
+    },
+    {
+      "name": "building_355015_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 9.626
+    },
+    {
+      "name": "building_355016_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 17.02
+    },
+    {
+      "name": "building_355017_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 8.3765
+    },
+    {
+      "name": "building_355018_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 15.613
+    },
+    {
+      "name": "building_355019_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 11.602
+    },
+    {
+      "name": "building_355020_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 17.089001
+    },
+    {
+      "name": "building_355021_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10.065
+    },
+    {
+      "name": "building_355022_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 5.9638
+    },
+    {
+      "name": "building_355023_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 4.1886
+    },
+    {
+      "name": "building_355037_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 6.7
+    },
+    {
+      "name": "building_355039_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 35.450001
+    },
+    {
+      "name": "building_355042_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 12
+    },
+    {
+      "name": "building_355044_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 11.5
+    },
+    {
+      "name": "building_355047_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 12
+    },
+    {
+      "name": "building_355050_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 15.2
+    },
+    {
+      "name": "building_355051_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 9.9
+    },
+    {
+      "name": "building_355052_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 9
+    },
+    {
+      "name": "building_355056_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 13.556
+    },
+    {
+      "name": "building_355059_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 3.75
+    },
+    {
+      "name": "building_355060_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 22
+    },
+    {
+      "name": "building_355061_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 3.75
+    },
+    {
+      "name": "building_355069_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 22
+    },
+    {
+      "name": "building_355072_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 212
+    },
+    {
+      "name": "building_355073_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 212
+    },
+    {
+      "name": "building_355075_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 224
+    },
+    {
+      "name": "building_355076_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 224
+    },
+    {
+      "name": "building_355077_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 13.535
+    },
+    {
+      "name": "building_355080_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 15.24
+    },
+    {
+      "name": "building_355083_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 8.5
+    },
+    {
+      "name": "building_355084_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 15.24
+    },
+    {
+      "name": "building_355089_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10.97
+    },
+    {
+      "name": "building_355092_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10.3
+    },
+    {
+      "name": "building_355093_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 5.8
+    },
+    {
+      "name": "building_355096_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 4.6
+    },
+    {
+      "name": "building_355097_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 22.799999
+    },
+    {
+      "name": "building_355098_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 22.799999
+    },
+    {
+      "name": "building_355099_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 22.799999
+    },
+    {
+      "name": "building_355104_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 43.400002
+    },
+    {
+      "name": "building_355106_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 45
+    },
+    {
+      "name": "building_355107_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 43
+    },
+    {
+      "name": "building_355108_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 41
+    },
+    {
+      "name": "building_355109_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 41
+    },
+    {
+      "name": "building_355110_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 46
+    },
+    {
+      "name": "building_355111_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 46
+    },
+    {
+      "name": "building_355112_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 46
+    },
+    {
+      "name": "building_355113_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 46
+    },
+    {
+      "name": "building_355114_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10
+    },
+    {
+      "name": "building_355115_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10
+    },
+    {
+      "name": "building_355116_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 6.2
+    },
+    {
+      "name": "building_355117_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 9.2
+    },
+    {
+      "name": "building_355118_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 13.768
+    },
+    {
+      "name": "building_355119_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 18.34
+    },
+    {
+      "name": "building_355120_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 12.192
+    },
+    {
+      "name": "building_355121_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 9.144
+    },
+    {
+      "name": "building_355122_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 6.1
+    },
+    {
+      "name": "building_355124_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 19.809999
+    },
+    {
+      "name": "building_355128_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 4
+    },
+    {
+      "name": "building_355129_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 23.799999
+    },
+    {
+      "name": "building_355132_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 4.5
+    },
+    {
+      "name": "building_355141_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 217.300003
+    },
+    {
+      "name": "building_355144_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 4.3
+    },
+    {
+      "name": "building_355145_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 4.6
+    },
+    {
+      "name": "building_355146_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 5
+    },
+    {
+      "name": "building_355147_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 5.3
+    },
+    {
+      "name": "building_355148_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 6.8
+    },
+    {
+      "name": "building_355149_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 7.1
+    },
+    {
+      "name": "building_355150_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 7.3
+    },
+    {
+      "name": "building_355151_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10
+    },
+    {
+      "name": "building_355152_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 11.6
+    },
+    {
+      "name": "building_355153_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 14
+    },
+    {
+      "name": "building_355154_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 14.5
+    },
+    {
+      "name": "building_355155_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 14.5
+    },
+    {
+      "name": "building_355156_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 15.1
+    },
+    {
+      "name": "building_355157_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 5.4
+    },
+    {
+      "name": "building_355158_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 6.2
+    },
+    {
+      "name": "building_355159_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 6.3
+    },
+    {
+      "name": "building_355160_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 8.7
+    },
+    {
+      "name": "building_355161_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 9.2
+    },
+    {
+      "name": "building_355162_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10.9
+    },
+    {
+      "name": "building_355163_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 11.7
+    },
+    {
+      "name": "building_355164_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 16.5
+    },
+    {
+      "name": "building_355165_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 7.3
+    },
+    {
+      "name": "building_355166_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 7.7
+    },
+    {
+      "name": "building_355167_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 12.2
+    },
+    {
+      "name": "building_355168_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 12.4
+    },
+    {
+      "name": "building_355169_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 17
+    },
+    {
+      "name": "building_355170_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 17
+    },
+    {
+      "name": "building_355171_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 18.6
+    },
+    {
+      "name": "building_355172_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 10.4
+    },
+    {
+      "name": "building_355173_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 61.900002
+    },
+    {
+      "name": "building_355174_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 62.099998
+    },
+    {
+      "name": "building_355176_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 68
+    },
+    {
+      "name": "building_355178_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 79.699997
+    },
+    {
+      "name": "building_355179_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 80
+    },
+    {
+      "name": "building_355180_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 82.400002
+    },
+    {
+      "name": "building_355182_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 90.900002
+    },
+    {
+      "name": "building_355183_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 96.5
+    },
+    {
+      "name": "building_355184_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 96.699997
+    },
+    {
+      "name": "building_355186_0",
+      "above_ground_solid_sites": 0,
+      "height_m": 110.300003
+    }
+  ],
+  "shape": [
+    71,
+    51,
+    26
+  ],
+  "domain_origin_world_m": [
+    -600,
+    -600,
+    0
+  ],
+  "flow_basis_world": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      -0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ]
+}

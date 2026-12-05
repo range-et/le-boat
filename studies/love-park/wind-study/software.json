@@ -1,0 +1,16 @@
+{
+  "hawa_version": "0.5.0",
+  "latest_origin_main": "d3a579366fd0b5778b1066d3e5d10210ad0d571a",
+  "local_source_commit": "3f103c6cd1562c23061edf5a626e4169fc2e86d5",
+  "source_changes_between_local_and_main": "",
+  "installed_assemblies": {
+    "Hawa.Rhino.rhp": "afe0170820c2f26755c71b3110f65db12e67d5718090a95931254c26b55a7abd",
+    "Hawa.Shared.dll": "e12a5135f3d5bb810eac44db38e976b6056fce51689e367d7c1be71560d399ce",
+    "Hawa.Grasshopper.gha": "b188e744576c95e9ffe2be5506b43856c18363b94ecf26242993c3ba8242ab24"
+  },
+  "upstream_url": "https://github.com/range-et/hawa-cfd",
+  "license": "GPL-3.0-only",
+  "operating_method": "Public Grasshopper components through Rhino MCP. Embedded Python 3.9/PyTorch MPS. No standalone solver.",
+  "installed_matches_current_local_release_build": true,
+  "cleanup_pending_after_owned_documents_disposed": 0
+}

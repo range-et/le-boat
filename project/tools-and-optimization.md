@@ -1,6 +1,6 @@
 # Tool notes
 
-Updated November 8, 2026.
+Updated November 9, 2026.
 
 ## CAD
 
@@ -16,15 +16,25 @@ Print settings and orientations will be recorded with the build notes.
 
 ## CFD
 
-[Hawa](https://github.com/range-et/hawa-cfd) will help explore flow around the hull, keel and rudder.
-I want to compare shapes as the design develops, including their effects on drag and lateral force.
-Weight, stability, shallow draft and printability will also affect the choices.
-Boat geometry and CFD cases are still ahead.
+[Hawa](https://github.com/range-et/hawa-cfd) is the selected flow tool.
+The pond wind setup now uses Hawa 0.5 inside Rhino, with PyTorch MPS.
+Reference revision: [d3a5793](https://github.com/range-et/hawa-cfd/tree/d3a579366fd0b5778b1066d3e5d10210ad0d571a).
+Hawa's current original code uses GPL-3.0-only. Its code is not included here.
 
-The journal will include geometry revisions, case settings and results when these experiments start.
-A submerged flow study has limits, including the absence of free-surface waves and sail-driven motion.
+Two west-wind setup trials ran. They do not establish usable pond wind results.
+The completed pilot failed the pond-resolution and local Mach checks.
+See the [wind study record](../studies/love-park/wind-study/README.md).
+
+The proposed next method links city, neighbourhood and whole-pond domains.
+The latest development build adds experimental neutral external flow with rough ground and cropped buildings.
+The [November 9 feasibility report](../studies/love-park/wind-study/feasibility-2026-11-09/README.md) records the current limits and exact source hashes.
+A fresh preflight accepts the neutral cropped-building fixture but rejects imported parent flow in that mode.
+The linked pond study remains blocked on atmospheric boundary-series coupling and its qualification.
+No Hawa solver changes were made for the trials.
+
+Future hull, keel and rudder studies remain planned.
+Submerged cases exclude free-surface waves and sail-driven motion.
 Physical tests will provide more information about the completed boat.
-Reference revision: [c04d7db](https://github.com/range-et/hawa-cfd/tree/c04d7db6529330687cc658838b0bb0b5d00b69ad).
 
 ## Website
 

@@ -1,0 +1,10 @@
+{
+  "planned_domain_contains_entire_pond": true,
+  "probes": 27140,
+  "probes_within_domain": true,
+  "domain_cell_and_estimated_memory_calculations_pass": true,
+  "these_are_not_solver_success_checks": true,
+  "rejected_pilot_not_accepted_for_transfer": true,
+  "documentation_local_links_pass": true,
+  "owned_hawa_cleanup_pending": 0
+}

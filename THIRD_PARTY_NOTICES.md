@@ -16,6 +16,8 @@ System font fallbacks remain available if that service is unavailable.
 
 [git-cad](https://github.com/range-et/git-cad) and [Hawa](https://github.com/range-et/hawa-cfd) are selected external tools.
 Their code is not included in this repository.
+The wind setup uses Hawa 0.5, whose current original code is GPL-3.0-only.
+Its bundled Lettuce code retains MIT notices.
 Check their licenses when installing or distributing them.
 See the [tool plan](project/tools-and-optimization.md) for reference revisions and pending setup work.
 

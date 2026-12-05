@@ -1,0 +1,21 @@
+{
+  "scope": "Feasibility only, following user clarification",
+  "full_pond_study_supported": false,
+  "parent_recording": "60 MPS steps, completed",
+  "captured_boundary_frames": 13,
+  "boundary_duration_seconds": 0.2078460969082653,
+  "parent_quality": "within-tested-envelope",
+  "child_state": "ready, zero steps; not run",
+  "ground_wall_test": "Expected rejection confirmed live through Hawa Check Case",
+  "ground_wall_error": [
+    "Mapped inlet MVP requires periodic transverse faces; wall/open-edge intersections are not yet supported"
+  ],
+  "cleanup_pending": 0,
+  "remaining_blockers": [
+    "Mapped inflow with ground/water wall and slip/open faces",
+    "Buildings crossing child inlet/outlet",
+    "Side/top inflow and backflow",
+    "Atmospheric viscosity/turbulence/wall qualification"
+  ],
+  "not_changed": "Hawa source checkout and installed plugin files were left unchanged."
+}

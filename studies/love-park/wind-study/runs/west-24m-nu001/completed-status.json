@@ -1,0 +1,8 @@
+{
+  "op": "inspect",
+  "name": "west-24m-nu001",
+  "errors": [],
+  "State": "completed",
+  "Steps": "1500",
+  "Monitor": "Backend: MPS\nGrid: 71 \u00D7 51 \u00D7 26\nIterations: 1500 / 1500\nState: completed\nSimulation time: 332.55\nRelative mass change: 0.014\nMean samples: 300"
+}

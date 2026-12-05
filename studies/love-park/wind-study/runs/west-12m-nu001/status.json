@@ -1,0 +1,8 @@
+{
+  "op": "save",
+  "name": "west-12m-nu001",
+  "errors": [],
+  "State": "paused",
+  "Steps": "100",
+  "Monitor": "Backend: MPS\nGrid: 141 \u00D7 101 \u00D7 51\nIterations: 100 / 100\nState: paused\nSimulation time: 11.085\nRelative mass change: -0.000265\nMean samples: 20"
+}

@@ -32,3 +32,8 @@ studies/love-park/renders/*_v001.png
 studies/love-park/renders/*_v003.png
 !studies/love-park/renders/wind_geometry_v003.png
 studies/love-park/renders/photographic/previews/
+
+# Transient controls for Rhino MCP wind cases.
+studies/love-park/wind-study/active-case.json
+studies/love-park/wind-study/active-document.json
+studies/love-park/wind-study/action.json

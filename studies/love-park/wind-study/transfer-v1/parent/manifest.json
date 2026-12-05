@@ -1,0 +1,137 @@
+{
+  "case": {
+    "basis": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "boundaries": [
+      "inlet",
+      "outlet",
+      "periodic",
+      "periodic",
+      "periodic",
+      "periodic"
+    ],
+    "collision": "regularized",
+    "density": 1.225,
+    "dx": 0.2,
+    "kind": "Case",
+    "label": "Hawa wind case",
+    "mach": 0.03,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "shape": [
+      17,
+      9,
+      9
+    ],
+    "solid": [
+      273,
+      274,
+      275,
+      282,
+      283,
+      284,
+      291,
+      292,
+      293,
+      354,
+      355,
+      356,
+      363,
+      364,
+      365,
+      372,
+      373,
+      374
+    ],
+    "spacing": 0.2,
+    "speed": 1,
+    "viscosity": 0.1,
+    "physical_dx": 0.2
+  },
+  "frames": [
+    {
+      "file": "frame-000000.npz",
+      "time": 0.0,
+      "iteration": 0
+    },
+    {
+      "file": "frame-000001.npz",
+      "time": 0.017320508075688773,
+      "iteration": 5
+    },
+    {
+      "file": "frame-000002.npz",
+      "time": 0.034641016151377546,
+      "iteration": 10
+    },
+    {
+      "file": "frame-000003.npz",
+      "time": 0.051961524227066326,
+      "iteration": 15
+    },
+    {
+      "file": "frame-000004.npz",
+      "time": 0.06928203230275509,
+      "iteration": 20
+    },
+    {
+      "file": "frame-000005.npz",
+      "time": 0.08660254037844388,
+      "iteration": 25
+    },
+    {
+      "file": "frame-000006.npz",
+      "time": 0.10392304845413265,
+      "iteration": 30
+    },
+    {
+      "file": "frame-000007.npz",
+      "time": 0.12124355652982143,
+      "iteration": 35
+    },
+    {
+      "file": "frame-000008.npz",
+      "time": 0.13856406460551018,
+      "iteration": 40
+    },
+    {
+      "file": "frame-000009.npz",
+      "time": 0.15588457268119896,
+      "iteration": 45
+    },
+    {
+      "file": "frame-000010.npz",
+      "time": 0.17320508075688776,
+      "iteration": 50
+    },
+    {
+      "file": "frame-000011.npz",
+      "time": 0.19052558883257653,
+      "iteration": 55
+    },
+    {
+      "file": "frame-000012.npz",
+      "time": 0.2078460969082653,
+      "iteration": 60
+    }
+  ],
+  "complete": true
+}

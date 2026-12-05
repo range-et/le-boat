@@ -6,7 +6,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="monad-header site-header"><a class="monad-header__name" href="../index.html">Le Boat</a><nav aria-label="Main"><a href="../index.html#journal">Build journal</a><a href="design-brief.html">About the boat</a><a href="https://github.com/range-et/le-boat">GitHub</a></nav><button class="atomos-btn atomos-btn--ghost atomos-btn--sm" type="button" data-mn-theme-toggle aria-label="Light theme" aria-pressed="false">Light theme</button></header>
 <main id="content" class="document"><a class="back" href="../index.html">← Project home</a><h1>Tool notes</h1>
-<p>Updated November 8, 2026.</p>
+<p>Updated November 9, 2026.</p>
 <h2>CAD</h2>
 <p>I’m using Rhino, Grasshopper and Blender for geometry, with <a href="https://github.com/range-et/git-cad">git-cad</a> for CAD management.
 git-cad is initialized for the Love Park environment, with separate render and wind branches.
@@ -16,14 +16,22 @@ Reference revision: <a href="https://github.com/range-et/git-cad/tree/97b81437a5
 <p>I’m using Orca Slicer to prepare prints for the Bambu A1 mini.
 Print settings and orientations will be recorded with the build notes.</p>
 <h2>CFD</h2>
-<p><a href="https://github.com/range-et/hawa-cfd">Hawa</a> will help explore flow around the hull, keel and rudder.
-I want to compare shapes as the design develops, including their effects on drag and lateral force.
-Weight, stability, shallow draft and printability will also affect the choices.
-Boat geometry and CFD cases are still ahead.</p>
-<p>The journal will include geometry revisions, case settings and results when these experiments start.
-A submerged flow study has limits, including the absence of free-surface waves and sail-driven motion.
-Physical tests will provide more information about the completed boat.
-Reference revision: <a href="https://github.com/range-et/hawa-cfd/tree/c04d7db6529330687cc658838b0bb0b5d00b69ad">c04d7db</a>.</p>
+<p><a href="https://github.com/range-et/hawa-cfd">Hawa</a> is the selected flow tool.
+The pond wind setup now uses Hawa 0.5 inside Rhino, with PyTorch MPS.
+Reference revision: <a href="https://github.com/range-et/hawa-cfd/tree/d3a579366fd0b5778b1066d3e5d10210ad0d571a">d3a5793</a>.
+Hawa's current original code uses GPL-3.0-only. Its code is not included here.</p>
+<p>Two west-wind setup trials ran. They do not establish usable pond wind results.
+The completed pilot failed the pond-resolution and local Mach checks.
+See the <a href="../files/studies/love-park/wind-study/README.md">wind study record</a>.</p>
+<p>The proposed next method links city, neighbourhood and whole-pond domains.
+The latest development build adds experimental neutral external flow with rough ground and cropped buildings.
+The <a href="../files/studies/love-park/wind-study/feasibility-2026-11-09/README.md">November 9 feasibility report</a> records the current limits and exact source hashes.
+A fresh preflight accepts the neutral cropped-building fixture but rejects imported parent flow in that mode.
+The linked pond study remains blocked on atmospheric boundary-series coupling and its qualification.
+No Hawa solver changes were made for the trials.</p>
+<p>Future hull, keel and rudder studies remain planned.
+Submerged cases exclude free-surface waves and sail-driven motion.
+Physical tests will provide more information about the completed boat.</p>
 <h2>Website</h2>
 <p>The site uses <a href="https://github.com/range-et/monad_system">Monad System</a> for its UI.
 The CSS, JavaScript and MIT license are stored in <code>docs/assets/monad/</code>.

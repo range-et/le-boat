@@ -1,0 +1,1 @@
+{"test":"Mapped inlet with Z- wall and Z\u002B slip; same toy grid and viscosity to isolate the boundary restriction","errors":["Mapped inlet MVP requires periodic transverse faces; wall/open-edge intersections are not yet supported"],"valid_output_count":1}

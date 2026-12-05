@@ -4,7 +4,7 @@ This is the first environment model for the Le Boat build.
 It supports future boat renders and geometry preparation for wind studies over the pond.
 
 The initial environment and photographic render work is complete.
-Boat design and CFD case setup are separate next steps.
+Boat design remains ahead. Initial wind setup trials and a nested-domain proposal are recorded separately.
 See [STORAGE.md](STORAGE.md) for Git LFS and binary handling.
 
 ## Open the scene
@@ -42,7 +42,8 @@ Future cases need a wind direction, atmospheric inflow profile, domain extent an
 Ground is flat. Tree drag and terrain have not been modeled.
 Wind over the pond can be studied with a rigid water-surface approximation.
 Actual wind-driven water waves require an additional coupled or free-surface model.
-No CFD simulation has run.
+Two Hawa setup trials have now run. Their results are unsuitable for pond wind predictions.
+See the [wind study record](wind-study/README.md) for diagnostics and the proposed whole-pond method.
 
 ## Visual fidelity
 
