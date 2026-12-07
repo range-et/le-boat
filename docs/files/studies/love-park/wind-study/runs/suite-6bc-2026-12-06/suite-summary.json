@@ -1,0 +1,424 @@
+{
+  "suite_name": "suite-6bc-2026-12-06",
+  "status": "experimental-6bc-suite-complete",
+  "conditions": [
+    {
+      "id": "bc1-nnw",
+      "compass_from": "NNW",
+      "met_from_deg": 345.5,
+      "flow_angle_deg": 284.5,
+      "u_east_m_s": 0.459,
+      "v_north_m_s": -1.773,
+      "speed_10m_m_s": 1.83,
+      "speed_p90_m_s": 3.4,
+      "gust_median_m_s": 4.5,
+      "share_all_hours_pct": 23.5,
+      "share_sailing_hours_pct": 13.83,
+      "hours_count": 10304,
+      "stage_c_window_s": [
+        7.1,
+        14.2
+      ],
+      "stage_c_status": "within-tested-envelope",
+      "stage_c_peak_mach": 0.0083,
+      "pond_heights": {
+        "0.5m": {
+          "p10": 0.053,
+          "median": 0.096,
+          "p90": 0.161,
+          "max": 0.199,
+          "mean_ux": 0.028,
+          "mean_uy": -0.096,
+          "shelter_median": 0.0523,
+          "shelter_max": 0.1085
+        },
+        "1m": {
+          "p10": 0.066,
+          "median": 0.117,
+          "p90": 0.196,
+          "max": 0.239,
+          "mean_ux": 0.036,
+          "mean_uy": -0.117,
+          "shelter_median": 0.0641,
+          "shelter_max": 0.1306
+        },
+        "2m": {
+          "p10": 0.078,
+          "median": 0.136,
+          "p90": 0.226,
+          "max": 0.275,
+          "mean_ux": 0.045,
+          "mean_uy": -0.135,
+          "shelter_median": 0.0745,
+          "shelter_max": 0.1505
+        },
+        "4m": {
+          "p10": 0.087,
+          "median": 0.154,
+          "p90": 0.251,
+          "max": 0.3,
+          "mean_ux": 0.065,
+          "mean_uy": -0.145,
+          "shelter_median": 0.0842,
+          "shelter_max": 0.1642
+        }
+      },
+      "shallow_wider_hull_heel": {
+        "a_low_med_deg": 0.1,
+        "a_low_max_deg": 0.2,
+        "a_low_p90_day_deg": 0.8,
+        "b_low_p90_day_deg": 0.5,
+        "v1_p90_day_m_s": 0.44
+      }
+    },
+    {
+      "id": "bc2-s",
+      "compass_from": "S",
+      "met_from_deg": 174.9,
+      "flow_angle_deg": 95.1,
+      "u_east_m_s": -0.19,
+      "v_north_m_s": 2.139,
+      "speed_10m_m_s": 2.15,
+      "speed_p90_m_s": 3.94,
+      "gust_median_m_s": 5.6,
+      "share_all_hours_pct": 18.81,
+      "share_sailing_hours_pct": 29.07,
+      "hours_count": 8250,
+      "stage_c_window_s": [
+        6.04,
+        12.08
+      ],
+      "stage_c_status": "within-tested-envelope",
+      "stage_c_peak_mach": 0.0206,
+      "pond_heights": {
+        "0.5m": {
+          "p10": 0.196,
+          "median": 0.286,
+          "p90": 0.408,
+          "max": 0.497,
+          "mean_ux": 0.216,
+          "mean_uy": 0.178,
+          "shelter_median": 0.1328,
+          "shelter_max": 0.231
+        },
+        "1m": {
+          "p10": 0.25,
+          "median": 0.357,
+          "p90": 0.51,
+          "max": 0.614,
+          "mean_ux": 0.265,
+          "mean_uy": 0.233,
+          "shelter_median": 0.1659,
+          "shelter_max": 0.2856
+        },
+        "2m": {
+          "p10": 0.3,
+          "median": 0.428,
+          "p90": 0.615,
+          "max": 0.732,
+          "mean_ux": 0.314,
+          "mean_uy": 0.289,
+          "shelter_median": 0.199,
+          "shelter_max": 0.3403
+        },
+        "4m": {
+          "p10": 0.377,
+          "median": 0.544,
+          "p90": 0.738,
+          "max": 0.85,
+          "mean_ux": 0.376,
+          "mean_uy": 0.385,
+          "shelter_median": 0.2528,
+          "shelter_max": 0.3952
+        }
+      },
+      "shallow_wider_hull_heel": {
+        "a_low_med_deg": 0.5,
+        "a_low_max_deg": 1.6,
+        "a_low_p90_day_deg": 5.3,
+        "b_low_p90_day_deg": 3.1,
+        "v1_p90_day_m_s": 1.13
+      }
+    },
+    {
+      "id": "bc3-w",
+      "compass_from": "W",
+      "met_from_deg": 265.9,
+      "flow_angle_deg": 4.1,
+      "u_east_m_s": 4.445,
+      "v_north_m_s": 0.316,
+      "speed_10m_m_s": 4.46,
+      "speed_p90_m_s": 7.08,
+      "gust_median_m_s": 8.5,
+      "share_all_hours_pct": 17.37,
+      "share_sailing_hours_pct": 13.84,
+      "hours_count": 7615,
+      "stage_c_window_s": [
+        2.91,
+        5.83
+      ],
+      "stage_c_status": "within-tested-envelope",
+      "stage_c_peak_mach": 0.017,
+      "pond_heights": {
+        "0.5m": {
+          "p10": 0.363,
+          "median": 0.468,
+          "p90": 0.637,
+          "max": 0.743,
+          "mean_ux": 0.411,
+          "mean_uy": 0.231,
+          "shelter_median": 0.1049,
+          "shelter_max": 0.1667
+        },
+        "1m": {
+          "p10": 0.45,
+          "median": 0.574,
+          "p90": 0.766,
+          "max": 0.889,
+          "mean_ux": 0.505,
+          "mean_uy": 0.278,
+          "shelter_median": 0.1287,
+          "shelter_max": 0.1993
+        },
+        "2m": {
+          "p10": 0.526,
+          "median": 0.668,
+          "p90": 0.874,
+          "max": 1.008,
+          "mean_ux": 0.587,
+          "mean_uy": 0.32,
+          "shelter_median": 0.1498,
+          "shelter_max": 0.226
+        },
+        "4m": {
+          "p10": 0.6,
+          "median": 0.751,
+          "p90": 0.993,
+          "max": 1.145,
+          "mean_ux": 0.66,
+          "mean_uy": 0.367,
+          "shelter_median": 0.1684,
+          "shelter_max": 0.2566
+        }
+      },
+      "shallow_wider_hull_heel": {
+        "a_low_med_deg": 1.4,
+        "a_low_max_deg": 3.3,
+        "a_low_p90_day_deg": 8.3,
+        "b_low_p90_day_deg": 4.9,
+        "v1_p90_day_m_s": 1.41
+      }
+    },
+    {
+      "id": "bc4-e",
+      "compass_from": "E",
+      "met_from_deg": 80.4,
+      "flow_angle_deg": 189.6,
+      "u_east_m_s": -4.131,
+      "v_north_m_s": -0.7,
+      "speed_10m_m_s": 4.19,
+      "speed_p90_m_s": 6.76,
+      "gust_median_m_s": 8.1,
+      "share_all_hours_pct": 15.72,
+      "share_sailing_hours_pct": 17.05,
+      "hours_count": 6891,
+      "stage_c_window_s": [
+        3.1,
+        6.2
+      ],
+      "stage_c_status": "within-tested-envelope",
+      "stage_c_peak_mach": 0.0032,
+      "pond_heights": {
+        "0.5m": {
+          "p10": 0.169,
+          "median": 0.2,
+          "p90": 0.213,
+          "max": 0.224,
+          "mean_ux": -0.147,
+          "mean_uy": -0.118,
+          "shelter_median": 0.0478,
+          "shelter_max": 0.0534
+        },
+        "1m": {
+          "p10": 0.201,
+          "median": 0.239,
+          "p90": 0.254,
+          "max": 0.268,
+          "mean_ux": -0.176,
+          "mean_uy": -0.141,
+          "shelter_median": 0.057,
+          "shelter_max": 0.0639
+        },
+        "2m": {
+          "p10": 0.227,
+          "median": 0.27,
+          "p90": 0.289,
+          "max": 0.304,
+          "mean_ux": -0.199,
+          "mean_uy": -0.158,
+          "shelter_median": 0.0645,
+          "shelter_max": 0.0725
+        },
+        "4m": {
+          "p10": 0.224,
+          "median": 0.272,
+          "p90": 0.292,
+          "max": 0.303,
+          "mean_ux": -0.202,
+          "mean_uy": -0.154,
+          "shelter_median": 0.0649,
+          "shelter_max": 0.0722
+        }
+      },
+      "shallow_wider_hull_heel": {
+        "a_low_med_deg": 0.2,
+        "a_low_max_deg": 0.3,
+        "a_low_p90_day_deg": 0.8,
+        "b_low_p90_day_deg": 0.5,
+        "v1_p90_day_m_s": 0.43
+      }
+    },
+    {
+      "id": "bc5-nw",
+      "compass_from": "NW",
+      "met_from_deg": 325.6,
+      "flow_angle_deg": 304.4,
+      "u_east_m_s": 2.792,
+      "v_north_m_s": -4.07,
+      "speed_10m_m_s": 4.94,
+      "speed_p90_m_s": 7.08,
+      "gust_median_m_s": 9.5,
+      "share_all_hours_pct": 12.85,
+      "share_sailing_hours_pct": 12.5,
+      "hours_count": 5634,
+      "stage_c_window_s": [
+        2.63,
+        5.26
+      ],
+      "stage_c_status": "within-tested-envelope",
+      "stage_c_peak_mach": 0.0049,
+      "pond_heights": {
+        "0.5m": {
+          "p10": 0.204,
+          "median": 0.252,
+          "p90": 0.294,
+          "max": 0.328,
+          "mean_ux": -0.111,
+          "mean_uy": 0.219,
+          "shelter_median": 0.051,
+          "shelter_max": 0.0665
+        },
+        "1m": {
+          "p10": 0.244,
+          "median": 0.302,
+          "p90": 0.354,
+          "max": 0.399,
+          "mean_ux": -0.13,
+          "mean_uy": 0.264,
+          "shelter_median": 0.0612,
+          "shelter_max": 0.0808
+        },
+        "2m": {
+          "p10": 0.28,
+          "median": 0.346,
+          "p90": 0.406,
+          "max": 0.455,
+          "mean_ux": -0.146,
+          "mean_uy": 0.304,
+          "shelter_median": 0.0701,
+          "shelter_max": 0.0922
+        },
+        "4m": {
+          "p10": 0.318,
+          "median": 0.386,
+          "p90": 0.457,
+          "max": 0.525,
+          "mean_ux": -0.158,
+          "mean_uy": 0.345,
+          "shelter_median": 0.0782,
+          "shelter_max": 0.1062
+        }
+      },
+      "shallow_wider_hull_heel": {
+        "a_low_med_deg": 0.4,
+        "a_low_max_deg": 0.7,
+        "a_low_p90_day_deg": 1.4,
+        "b_low_p90_day_deg": 0.8,
+        "v1_p90_day_m_s": 0.57
+      }
+    },
+    {
+      "id": "bc6-sw",
+      "compass_from": "SW",
+      "met_from_deg": 214.0,
+      "flow_angle_deg": 56.0,
+      "u_east_m_s": 3.066,
+      "v_north_m_s": 4.547,
+      "speed_10m_m_s": 5.48,
+      "speed_p90_m_s": 7.75,
+      "gust_median_m_s": 10.5,
+      "share_all_hours_pct": 11.75,
+      "share_sailing_hours_pct": 13.71,
+      "hours_count": 5154,
+      "stage_c_window_s": [
+        1.58,
+        3.16
+      ],
+      "stage_c_status": "within-tested-envelope",
+      "stage_c_peak_mach": 0.007,
+      "pond_heights": {
+        "0.5m": {
+          "p10": 0.505,
+          "median": 0.611,
+          "p90": 0.656,
+          "max": 0.743,
+          "mean_ux": 0.558,
+          "mean_uy": 0.078,
+          "shelter_median": 0.1115,
+          "shelter_max": 0.1355
+        },
+        "1m": {
+          "p10": 0.615,
+          "median": 0.74,
+          "p90": 0.786,
+          "max": 0.897,
+          "mean_ux": 0.674,
+          "mean_uy": 0.112,
+          "shelter_median": 0.135,
+          "shelter_max": 0.1637
+        },
+        "2m": {
+          "p10": 0.711,
+          "median": 0.851,
+          "p90": 0.902,
+          "max": 1.03,
+          "mean_ux": 0.775,
+          "mean_uy": 0.144,
+          "shelter_median": 0.1553,
+          "shelter_max": 0.188
+        },
+        "4m": {
+          "p10": 0.799,
+          "median": 0.957,
+          "p90": 1.005,
+          "max": 1.148,
+          "mean_ux": 0.867,
+          "mean_uy": 0.179,
+          "shelter_median": 0.1745,
+          "shelter_max": 0.2095
+        }
+      },
+      "shallow_wider_hull_heel": {
+        "a_low_med_deg": 2.3,
+        "a_low_max_deg": 3.4,
+        "a_low_p90_day_deg": 6.7,
+        "b_low_p90_day_deg": 4.0,
+        "v1_p90_day_m_s": 1.27
+      }
+    }
+  ],
+  "figures": {
+    "comparison": "C:\\Users\\range\\Desktop\\le-boat\\studies\\love-park\\wind-study\\runs\\suite-6bc-2026-12-06\\figures\\pond-6bc-comparison.png",
+    "shelter_and_heel": "C:\\Users\\range\\Desktop\\le-boat\\studies\\love-park\\wind-study\\runs\\suite-6bc-2026-12-06\\figures\\shelter-and-heel-6bc.png"
+  }
+}

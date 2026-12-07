@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Love Park Wind Study and Shallow-Draft Bounding Analysis},
+  pdfauthor={Le Boat Build Journal}
+}
+
+\title{Love Park Wind Study and Shallow-Draft Bounding Analysis}
+\author{Le Boat Collaborative Build Journal \\ Run: \texttt{west-nested-2026-12-05-v2}}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document combines the three-stage Love Park wind simulation with first-order hull and rig bounding calculations.
+The boat uses the DragonForce 65 (DF65) as a size and two-sail form-factor reference.
+The reported 8~in (203.2~mm) minimum pond depth sets a hard draft barrier.
+Calculations show that shallow-draft righting moment is the governing limit for rig height and gust survival.
+Sheltered downtown wind at Love Park also requires enough sail area and low displacement for light-air motion.
+All CFD outputs and hydrostatic estimates in this report are experimental and unvalidated.
+Physical measurements at Love Park and float tests of printed parts remain ahead.
+\end{abstract}
+
+\section{Scope, Provenance, and Limits}
+This report separates four types of information:
+\begin{itemize}
+  \item \textbf{Published reference data:} Waterfront Toronto pond depth (20--60~cm, or 8--24~in) and published DragonForce 65 dimensions.
+  \item \textbf{Simulations:} A three-stage nested Hawa CFD run (\texttt{main} commit \texttt{a108b00}) inside Rhino 8 Grasshopper on CUDA (\texttt{torch 2.8.0+cu128}, NVIDIA GeForce RTX 5070 Ti).
+  \item \textbf{Calculations:} First-order hydrostatic righting moment, aerodynamic heeling moment, and calm-water drag estimates in \texttt{bounding\_analysis.py}.
+  \item \textbf{Planned work:} Physical anemometer checks at Love Park, multi-direction CFD runs, hull CAD, and water tests.
+\end{itemize}
+
+The Hawa solver used \texttt{shifted-regularized-sgs-v1} mode with \texttt{BoundarySeries v2} transfer.
+Two local runtime changes were made for this machine.
+First, Rhino's \texttt{hawa-py39} environment used \texttt{torch 2.8.0+cu128} for CUDA execution.
+Second, the installed Grasshopper \texttt{admission.py} default \texttt{memory\_limit\_mb} was raised from 1024 to 4096~MiB.
+The external \texttt{hawa-cfd} repository checkout stayed clean.
+
+The CFD run models west wind only on flat ground with rigid water and no trees.
+The Stage~C averaging window (3.90~s) is too short for converged turbulence statistics.
+This text follows ASD-STE100 sentence structure without a formal dictionary audit.
+
+\section{Governing Limit Summary}
+The governing limit is \textbf{shallow-draft righting moment under the 8~in (203.2~mm) depth barrier}.
+Cutting static draft from the DF65 nominal value (330~mm) to 170~mm removes 48.5\% of total draft.
+Because the hull, deck, and rig sit above the waterline, the vertical center of gravity rises sharply.
+With the stock 116.5~mm beam and 550~g bulb, the metacentric height ($GM$, a measure of initial roll stiffness) drops by 65.5\% from 112.0~mm to 38.6~mm.
+Righting moment at $30^\circ$ heel drops by the same 65.5\%, from $0.659\text{ N}\cdot\text{m}$ to $0.227\text{ N}\cdot\text{m}$.
+
+A stock tall DF65 A-rig (915~mm mast, $2226\text{ cm}^2$ sail area) on that shallow narrow hull reaches $30^\circ$ heel at $1.96\text{ m/s}$ pond wind.
+That limit sits just above scaled sheltered west gusts ($1.60\text{ m/s}$) and far below estimated unsheltered south lakefront gusts ($2.5\text{--}4.2\text{ m/s}$).
+At the same time, average sheltered west wind at sail height ($0.5\text{--}1.0\text{ m}$) is only $0.39\text{--}0.47\text{ m/s}$ in the simulation.
+A boat with very small sails stalls in those light winds.
+
+Three bounding choices solve both ends of this envelope together:
+\begin{enumerate}
+  \item Cap static draft at $T_{\max} = 170\text{ mm}$ to keep 33.2~mm bottom clearance above the 203.2~mm depth barrier.
+  \item Widen the hull beam from 116.5~mm to roughly 140~mm and use a 650~g low-profile bulb. This restores 64\% of DF65 righting moment ($0.421\text{ N}\cdot\text{m}$ at $30^\circ$) with only an 8\% displacement increase.
+  \item Lower the rig aspect ratio (shorter mast, wider sail foot). Keep two interchangeable two-sail rigs: a primary \textbf{A-Low rig} ($2100\text{ cm}^2$, 760~mm mast) for sheltered light air and a \textbf{B-Low rig} ($1420\text{ cm}^2$, 615~mm mast) for high or southerly wind days.
+\end{enumerate}
+
+\section{Three-Stage Love Park Wind Simulation}
+The simulation used a uniform $5.0\text{ m/s}$ west reference wind ($z_{\text{ref}} = 10\text{ m}$), air density $\rho_a = 1.225\text{ kg/m}^3$, molecular viscosity $\nu = 1.5 \times 10^{-5}\text{ m}^2\text{/s}$, and lattice Mach $\text{Ma} = 0.03$.
+Table~\ref{tab:stages} lists the three linked uniform-grid domains.
+Stage~B's north edge was trimmed from $Y = 240\text{ m}$ to $Y = 188\text{ m}$ to clear one 64~m solid parent block.
+Stage~C's east edge was trimmed from $X = 45\text{ m}$ to $X = 31.5\text{ m}$ to clear a 4~m solid parent block while keeping all 27,140 pond probes inside.
+All three stages completed with \texttt{within-tested-envelope} numerical status, \texttt{transfer\_eligible = true}, finite fields, and zero Mach-exceedance cells.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Three-stage nested Hawa CFD configuration and numerical health (simulation).}
+\label{tab:stages}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Stage & Cell (m) & Grid ($N_x \times N_y \times N_z$) & Buildings & Steps / Frames & Time (s) & Peak Ma \\
+\midrule
+A / City & 64.0 & $174 \times 95 \times 43$ & 115 & 1,600 / 33 & 0--354.7 & 0.0614 \\
+B / Neighbourhood & 4.0 & $121 \times 108 \times 76$ & 90 & 4,200 / 29 & 0--58.2 & 0.0665 \\
+C / Whole Pond & 0.5 & $154 \times 161 \times 33$ & 1 & 4,500 / 31 & 0--7.79 & 0.0099 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/stages-overview.png}
+\caption{Final frames of the three-stage nested west-wind simulation (Stage~A city at $z = 32\text{ m}$, Stage~B neighbourhood at $z = 6\text{ m}$, Stage~C whole pond at $z = 1.25\text{ m}$). Pond outline is cyan. Buildings are dark grey.}
+\label{fig:stages}
+\end{figure}
+
+Stage~C applied a water roughness length of $z_0 = 0.0002\text{ m}$ across the pond rectangle and $z_0 = 0.01\text{ m}$ elsewhere.
+Frames 15--30 ($t = 3.90\text{--}7.79\text{ s}$) were trilinearly sampled at all 6,785 horizontal probe locations in \texttt{pond-probes.csv} across four heights (Table~\ref{tab:probes} and Figure~\ref{fig:pond}).
+Flow across the pond is heavily sheltered by the downtown towers to the west and northwest.
+Wind speed increases toward the south and southeast lobe of the pond with a slight south-southeast deflection.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Simulated Stage~C pond wind statistics across 6,785 probes per height ($t = 3.90\text{--}7.79\text{ s}$, $5\text{ m/s}$ west reference wind).}
+\label{tab:probes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Height (m) & p10 / Median / p90 (m/s) & Max (m/s) & Median / 5 m/s & Mean $U_x$ (m/s) & Mean $U_y$ (m/s) \\
+\midrule
+0.5 & 0.31 / 0.39 / 0.54 & 0.61 & 7.8\% & $+0.39$ & $-0.07$ \\
+1.0 & 0.37 / 0.47 / 0.64 & 0.73 & 9.4\% & $+0.47$ & $-0.09$ \\
+2.0 & 0.43 / 0.54 / 0.72 & 0.82 & 10.7\% & $+0.54$ & $-0.11$ \\
+4.0 & 0.48 / 0.58 / 0.76 & 0.87 & 11.6\% & $+0.57$ & $-0.17$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/pond-wind-heights.png}
+\caption{Mean horizontal wind speed and velocity vectors across the Love Park pond footprint at $z = 0.5, 1, 2, 4\text{ m}$ (Stage~C frames 15--30).}
+\label{fig:pond}
+\end{figure}
+
+\subsection{Scaled Wind Regimes for Bounding Decisions}
+From Table~\ref{tab:probes}, the simulated west-wind shelter factor at sail height ($0.5\text{--}1.0\text{ m}$) is $S_{50} \approx 0.086$ (median) and $S_{\max} \approx 0.145$ (peak over the southeast lobe).
+Table~\ref{tab:regimes} scales these shelter factors across low, average, and high regional west-wind days.
+It also adds an estimated unsheltered south lakefront gust case, because Stage~A shows open $4\text{--}5\text{ m/s}$ lakefront flow south of the park without tall towers directly upwind.
+That southerly case is an unsimulated estimate and needs a future CFD run and physical anemometer check.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Pond wind regimes at sail height ($z = 0.5\text{--}1.0\text{ m}$) used for rig bounding.}
+\label{tab:regimes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Wind regime & Regional $V_{10}$ (m/s) & Pond median (m/s) & Pond gust (m/s) \\
+\midrule
+Low day (west, sheltered, scaled) & 2.5 & 0.22 & 0.36 \\
+Average day (west, sheltered, simulated) & 5.0 & 0.43 & 0.73 \\
+High day (west, sheltered, scaled) & 11.0 & 0.95 & 1.60 \\
+Unsheltered / south lakefront gust (estimated) & 8.0 & 3.20 & 4.20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Hydrostatic Stability and Sail-Sizing Mathematics}
+All vertical coordinates $z$ are measured from the calm waterline ($z = 0$, positive upward).
+
+\subsection{Depth Barrier and Draft Ceiling}
+With minimum reported pond depth $D_{\min} = 8\text{ in} = 203.2\text{ mm}$ and a bottom clearance margin $c_{\min} = 33.2\text{ mm}$ for sediment, water-level drop, and pitch, the maximum static draft is:
+\begin{equation}
+  T_{\max} = D_{\min} - c_{\min} = 203.2 - 33.2 = 170.0\text{ mm}.
+\end{equation}
+For a ballast bulb of radius $r_b \approx 15\text{ mm}$, the bulb vertical center of gravity sits at $z_{\text{bulb}} = -(T - r_b)$, which equals $-315\text{ mm}$ for a 330~mm DF65 draft and $-155\text{ mm}$ for a 170~mm shallow draft.
+
+\subsection{Metacentric Height and Righting Moment}
+Total displacement mass is $m_{\text{tot}} = m_{\text{hull+rig}} + m_{\text{bulb}}$, with displaced volume $\nabla = m_{\text{tot}} / \rho_w$ ($\rho_w = 1000\text{ kg/m}^3$).
+The transverse second moment of area of the waterplane is approximated for fine 650~mm yacht lines ($L_{WL} = 0.65\text{ m}$, $B_{WL} = 0.94\,B$, shape factor $k_{wp} = 0.50$) as:
+\begin{equation}
+  I_T = k_{wp}\,\frac{L_{WL}\,B_{WL}^3}{12}, \qquad BM = \frac{I_T}{\nabla}, \qquad z_M = z_{CB} + BM.
+\end{equation}
+Here $BM$ is the metacentric radius and $z_{CB} \approx -16\text{ mm}$ is the vertical center of buoyancy.
+Assuming $m_{\text{hull+rig}} = 0.65\text{ kg}$ at $z_{\text{hull+rig}} = +85\text{ mm}$, the combined vertical center of gravity $z_{CG}$, metacentric height $GM$, and righting moment $RM(\theta)$ at heel angle $\theta$ are:
+\begin{equation}
+  z_{CG} = \frac{m_{\text{hull+rig}}\,z_{\text{hull+rig}} + m_{\text{bulb}}\,z_{\text{bulb}}}{m_{\text{tot}}}, \qquad
+  GM = z_M - z_{CG}, \qquad
+  RM(\theta) \approx m_{\text{tot}}\,g\,GM\sin\theta.
+\end{equation}
+Table~\ref{tab:hydro} compares four candidate hull and ballast configurations (calculations).
+
+\begin{table}[H]
+\centering
+\small
+\caption{First-order hydrostatic comparison across candidate configurations (calculations, $L_{WL} = 650\text{ mm}$).}
+\label{tab:hydro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Configuration & $B$ (mm) & $T$ (mm) & $m_{\text{bulb}}$ (g) & $m_{\text{tot}}$ (g) & $BM$ (mm) & $GM$ (mm) & $RM_{30}$ (N$\cdot$m) \\
+\midrule
+DF65 Baseline & 116.5 & 330 & 550 & 1200 & 29.6 & 112.0 & 0.659 \\
+Shallow DF65 & 116.5 & 170 & 550 & 1200 & 29.6 & 38.6 & 0.227 \\
+Shallow Heavy Bulb & 116.5 & 170 & 750 & 1400 & 25.4 & 52.1 & 0.358 \\
+Shallow Wider Hull & 140.0 & 170 & 650 & 1300 & 47.5 & 66.0 & 0.421 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Widening the beam from 116.5~mm to 140.0~mm increases $I_T \propto B^3$ by 73\%.
+Combined with a 650~g bulb, the wider hull delivers 85\% more righting moment than the narrow shallow DF65 while adding only 100~g of total weight.
+
+\subsection{Heeling Moment, Equilibrium Heel Speed, and Light-Air Drive}
+In a close-hauled apparent wind speed $V$, the aerodynamic heeling force is $F_H = \frac{1}{2}\rho_a V^2 A_{\text{sail}} C_H$ with $C_H = 1.10$.
+The vertical heeling lever arm is $h_{\text{arm}} = z_{CE} - z_{CLR}$, where $z_{CE}$ is the sail Center of Effort (the point where total wind force acts) and $z_{CLR} \approx -0.50\,T$ is the underwater Center of Lateral Resistance (the point where keel and hull side force acts).
+Accounting for projected sail area reduction as $\cos^2\theta$, the heeling moment at $\theta = 30^\circ$ is:
+\begin{equation}
+  HM_{30} = \frac{1}{2}\,\rho_a\,V^2\,A_{\text{sail}}\,C_H\,h_{\text{arm}}\,\cos^2(30^\circ).
+\end{equation}
+Setting $HM_{30} = RM_{30}$ gives the wind speed $V_{30}$ at which the boat reaches $30^\circ$ heel:
+\begin{equation}
+  V_{30} = \sqrt{\frac{RM_{30}}{\frac{1}{2}\,\rho_a\,C_H\,A_{\text{sail}}\,h_{\text{arm}}\,\cos^2(30^\circ)}}.
+\end{equation}
+For light-air forward motion, reaching drive force $F_{\text{drive}} = \frac{1}{2}\rho_a V^2 A_{\text{sail}} C_{\text{drive}}$ ($C_{\text{drive}} = 0.40$) balances calm-water hull drag $R_{\text{hull}} = \frac{1}{2}\rho_w v_{\text{boat}}^2 S_{\text{wet}} C_f$ ($S_{\text{wet}} = 0.085\,(m_{\text{tot}}/1.20)^{2/3}\text{ m}^2$, $C_f = 0.008$):
+\begin{equation}
+  v_{\text{boat}} \approx \sqrt{\frac{\rho_a\,A_{\text{sail}}\,C_{\text{drive}}}{\rho_w\,S_{\text{wet}}\,C_f}}\,V.
+\end{equation}
+For the 1300~g wider hull with $A_{\text{sail}} = 0.210\text{ m}^2$, this gives $v_{\text{boat}} \approx 0.37\,V$: about $0.08\text{ m/s}$ on a low west day ($V = 0.22\text{ m/s}$), $0.16\text{ m/s}$ on an average west day ($V = 0.43\text{ m/s}$), and $0.36\text{ m/s}$ on a high west day ($V = 0.95\text{ m/s}$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{bounding-tradeoffs.png}
+\caption{Bounding design tradeoffs (calculations). Panel~A: $30^\circ$ righting moment versus static draft across the 8~in depth barrier. Panel~B: $30^\circ$ heel wind speed $V_{30}$ versus sail area compared with Love Park pond wind regimes.}
+\label{fig:tradeoffs}
+\end{figure}
+
+\section{Approximate Sail Sizing (DF65 Two-Sail Form Factor)}
+The DF65 A-rig splits sail area into 65.6\% mainsail ($1460\text{ cm}^2$) and 34.4\% jib ($766\text{ cm}^2$) on a 915~mm mast.
+Keeping the same two-sail split while cutting mast height by 17\%--20\% lowers $z_{CE}$ and raises $V_{30}$ without sacrificing light-air area.
+Table~\ref{tab:rigs} gives approximate target dimensions for two interchangeable rigs, and Table~\ref{tab:v30} lists the resulting $V_{30}$ stability ceiling.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Approximate two-sail rig sizing (DF65 form factor, 65.5\% mainsail / 34.5\% jib split).}
+\label{tab:rigs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Rig & Total area ($\text{cm}^2$) & Mainsail ($\text{cm}^2$) & Jib ($\text{cm}^2$) & Mast above deck (mm) & Est. $z_{CE}$ (mm) \\
+\midrule
+DF65 Stock A-Rig (ref.) & 2226 & 1460 & 766 & 915 & 440 \\
+Primary A-Low (sheltered) & 2100 & 1375 & 725 & 760 & 355 \\
+Gust B-Low (high / south) & 1420 & 930 & 490 & 615 & 295 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Calculated pond wind speed $V_{30}$ (m/s) at $30^\circ$ heel across hull and rig combinations.}
+\label{tab:v30}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Hull / Keel Configuration & Stock A-Rig ($2226\text{ cm}^2$) & Primary A-Low ($2100\text{ cm}^2$) & Gust B-Low ($1420\text{ cm}^2$) \\
+\midrule
+DF65 Baseline (330~mm, 550~g) & 3.11 & 3.46 & 4.47 \\
+Shallow DF65 (170~mm, 550~g) & 1.96 & 2.21 & 2.89 \\
+Shallow Heavy Bulb (170~mm, 750~g) & 2.46 & 2.77 & 3.62 \\
+Shallow Wider Hull (170~mm, 140~mm beam, 650~g) & 2.67 & \textbf{3.00} & \textbf{3.93} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Design Decisions and Next Steps}
+\begin{itemize}
+  \item \textbf{Draft ceiling:} Hold static draft at or below 170~mm (33~mm clearance above the 8~in pond minimum).
+  \item \textbf{Hull beam and ballast:} Use a wider beam ($\approx 140\text{ mm}$, still fitting the 180~mm Bambu A1 mini build plate cleanly) and a 650~g bulb to recover form stability without excessive displacement.
+  \item \textbf{Rig plan:} Build the primary \textbf{A-Low} rig ($\approx 2100\text{ cm}^2$: $1375\text{ cm}^2$ mainsail, $725\text{ cm}^2$ jib, 760~mm mast) for sheltered Love Park days, plus a \textbf{B-Low} rig ($\approx 1420\text{ cm}^2$, 615~mm mast) for southerly or gusty days.
+  \item \textbf{Secondary hydrodynamic check:} A 170~mm draft shortens the keel fin span to roughly 110--120~mm. Future Hawa underwater CFD studies should size fin chord (or twin-fin / winged-bulb options) to limit leeway and induced drag.
+  \item \textbf{Field verification:} Measure actual Love Park wind speed and direction at 1~m height with a handheld anemometer, especially during south lakefront winds.
+\end{itemize}
+
+\end{document}

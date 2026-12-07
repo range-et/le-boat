@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Love Park Six-Condition Wind Basis and Shallow-Draft Bounding Study},
+  pdfauthor={Le Boat Build Journal}
+}
+
+\title{Love Park Six-Condition Wind Basis and Shallow-Draft Bounding Study}
+\author{Le Boat Collaborative Build Journal \\ Suite: \texttt{suite-6bc-2026-12-06}}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document derives six representative wind boundary conditions for Love Park in Toronto from five years of hourly 10~m wind data (2020--2024).
+Principal Component Analysis (PCA) and K-means clustering on horizontal wind vectors identify six regimes that span the local wind rose.
+Each regime was simulated through a three-stage nested Hawa CFD chain (64~m city, 4~m neighbourhood, and 0.5~m whole pond) in Rhino 8 Grasshopper on CUDA.
+The six pond flow fields quantify directional shelter from the surrounding towers and refine the DragonForce 65 (DF65) shallow-draft bounding design under the 8~in (203.2~mm) pond depth barrier.
+All reanalysis inputs, CFD runs, and hydrostatic estimates remain experimental and unvalidated.
+\end{abstract}
+
+\section{Scope, Provenance, and Limits}
+This report separates four types of information:
+\begin{itemize}
+  \item \textbf{Reanalysis climate data:} Five years of hourly 10~m wind speed, direction, and gusts at Love Park ($43.64073^\circ\text{ N}, -79.37982^\circ\text{ W}$, 2020--2024, 43,848 hours) from the Open-Meteo Historical Weather API (ERA5 reanalysis).
+  \item \textbf{Simulations:} Six three-stage nested Hawa CFD cases (\texttt{main} commit \texttt{a108b00}) run in Rhino 8 Grasshopper on CUDA (\texttt{torch 2.8.0+cu128}, NVIDIA GeForce RTX 5070 Ti).
+  \item \textbf{Calculations:} PCA, K-means clustering, first-order hydrostatic righting moment, equilibrium heel angle, and calm-water speed estimates.
+  \item \textbf{Planned work:} Physical anemometer checks at Love Park, longer statistical averaging windows, hull CAD, underwater keel CFD, and water tests.
+\end{itemize}
+
+All CFD runs used Hawa's \texttt{shifted-regularized-sgs-v1} solver with \texttt{BoundarySeries v2} transfer, flat ground, rigid water, and no trees.
+The installed Grasshopper \texttt{admission.py} default \texttt{memory\_limit\_mb} was raised from 1024 to 4096~MiB while keeping the external \texttt{hawa-cfd} repository clean.
+This text follows ASD-STE100 sentence structure without a formal dictionary audit.
+
+\section{Toronto Waterfront Wind Rose, PCA, and Six Boundary Conditions}
+Hourly 10~m wind speed $V_{10}$ and meteorological direction $\phi_{\text{from}}$ (degrees clockwise from north) were converted into Cartesian flow vectors $(u, v)$ (east and north components):
+\begin{equation}
+  u = -V_{10}\sin\phi_{\text{from}}, \qquad v = -V_{10}\cos\phi_{\text{from}}.
+\end{equation}
+Across all 43,848 hourly samples, median $V_{10}$ is 3.54~m/s (mean 3.84~m/s, p10 = 1.64~m/s, p90 = 6.46~m/s).
+PCA on the centered $(u, v)$ distribution yields two orthogonal principal axes:
+\begin{itemize}
+  \item \textbf{PC1 (56.7\% of variance):} Flow heading $19.3^\circ$ counter-clockwise from east (WSW--ENE axis, parallel to the Lake Ontario shoreline).
+  \item \textbf{PC2 (43.3\% of variance):} Flow heading $109.3^\circ$ (NNW--SSE cross-shore lake-breeze and post-frontal axis).
+\end{itemize}
+
+K-means clustering ($k = 6$) in $(u, v)$ space extracts six representative boundary conditions (Table~\ref{tab:bc} and Figure~\ref{fig:rose}).
+At high bluff-body Reynolds numbers, urban wake velocity fields scale approximately linearly with reference speed $V_{10}$ for a given direction.
+Any everyday Toronto wind vector can therefore be approximated by directional interpolation and speed scaling of this six-condition CFD basis.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Six K-means wind boundary conditions derived from 2020--2024 hourly 10~m ERA5 data at Love Park.}
+\label{tab:bc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Condition & From (deg) & Flow angle (deg) & $V_{10}$ (m/s) & $V_{10}$ p90 (m/s) & Gust med. (m/s) & All hours & Apr--Nov daytime \\
+\midrule
+\texttt{bc1-nnw} & NNW (345.5) & 284.5 & 1.83 & 3.40 & 4.5 & 23.5\% & 13.8\% \\
+\texttt{bc2-s} & S (174.9) & 95.1 & 2.15 & 3.94 & 5.6 & 18.8\% & 29.1\% \\
+\texttt{bc3-w} & W (265.9) & 4.1 & 4.46 & 7.08 & 8.5 & 17.4\% & 13.8\% \\
+\texttt{bc4-e} & E (80.4) & 189.6 & 4.19 & 6.76 & 8.1 & 15.7\% & 17.1\% \\
+\texttt{bc5-nw} & NW (325.6) & 304.4 & 4.94 & 7.08 & 9.5 & 12.9\% & 12.5\% \\
+\texttt{bc6-sw} & SW (214.0) & 56.0 & 5.48 & 7.75 & 10.5 & 11.8\% & 13.7\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../../climate-2020-2024/toronto-wind-rose-pca.png}
+\caption{Panel~A: 2020--2024 Love Park 10~m wind rose (43,848 hourly samples). Panel~B: $(u, v)$ flow-vector scatter, PCA axes (PC1 = 56.7\%, PC2 = 43.3\%), and six K-means boundary-condition centroids.}
+\label{fig:rose}
+\end{figure}
+
+During April--November daytime sailing hours (08:00--20:00 local, 15,860 hours), the gentle southerly lake breeze (\texttt{bc2-s}) is the most frequent regime (29.1\%), followed by easterly (\texttt{bc4-e}, 17.1\%), westerly (\texttt{bc3-w}, 13.8\%), and southwesterly (\texttt{bc6-sw}, 13.7\%) winds.
+
+\section{Six-Condition Nested Hawa CFD Suite}
+Each condition ran through three linked uniform grids in Rhino Grasshopper on CUDA:
+\begin{itemize}
+  \item \textbf{Stage~A (City, 64~m):} Rotated domain aligned with the flow angle ($123 \times 76 \times 40 = 373{,}920$ cells, 1,200 steps, 25 frames).
+  \item \textbf{Stage~B (Neighbourhood, 4~m):} World-aligned domain around the park (up to $101 \times 101 \times 61 = 622{,}261$ cells, 3,000 steps, 21 frames), automatically trimmed when needed to maintain 100\% parent fluid support (\texttt{bc1-nnw} north edge trimmed to $Y = 144\text{ m}$, \texttt{bc4-e} west edge trimmed to $X = -176\text{ m}$).
+  \item \textbf{Stage~C (Whole Pond, 0.5~m):} World-aligned domain covering $X \in [-31, 29]\text{ m}$, $Y \in [-26, 25]\text{ m}$, $Z \in [0.25, 16.25]\text{ m}$ ($121 \times 103 \times 33 = 411{,}279$ cells, 3,000 steps, 21 frames) with water roughness $z_0 = 0.0002\text{ m}$ over the traced pond footprint.
+\end{itemize}
+Conditions \texttt{bc1}--\texttt{bc5} ran at lattice Mach $\text{Ma} = 0.03$.
+Condition \texttt{bc6-sw} ran at $\text{Ma} = 0.02$ so peak local Mach stayed below Hawa's 0.10 transfer limit.
+All six conditions completed all three stages with \texttt{within-tested-envelope} numerical status and \texttt{transfer\_eligible = true}.
+Table~\ref{tab:cfd6} and Figure~\ref{fig:pond6} summarize the simulated wind fields across all 6,785 horizontal pond probes at sail height ($z = 1.0\text{ m}$), averaged over the second half of Stage~C (frames 10--20).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Simulated Stage~C pond wind at $z = 1.0\text{ m}$ across all six boundary conditions (6,785 probes, frames 10--20).}
+\label{tab:cfd6}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Condition & $V_{10}$ (m/s) & Pond med. (m/s) & Pond max (m/s) & Retention $S_{50}$ & Retention $S_{\max}$ & Scaled p90 max (m/s) & A-Low p90 heel (deg) \\
+\midrule
+\texttt{bc1-nnw} & 1.83 & 0.12 & 0.24 & 6.4\% & 13.1\% & 0.44 & 0.8 \\
+\texttt{bc2-s} & 2.15 & 0.36 & 0.61 & \textbf{16.6\%} & \textbf{28.4\%} & 1.13 & 5.3 \\
+\texttt{bc3-w} & 4.46 & 0.57 & 0.89 & 12.9\% & 20.0\% & \textbf{1.41} & \textbf{8.3} \\
+\texttt{bc4-e} & 4.19 & 0.24 & 0.27 & 5.7\% & 6.4\% & 0.43 & 0.8 \\
+\texttt{bc5-nw} & 4.94 & 0.30 & 0.40 & 6.1\% & 8.1\% & 0.57 & 1.4 \\
+\texttt{bc6-sw} & 5.48 & \textbf{0.74} & \textbf{0.90} & 13.5\% & 16.4\% & 1.27 & 6.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/pond-6bc-comparison.png}
+\caption{Simulated mean horizontal wind speed and velocity vectors across the Love Park pond footprint at $z = 1.0\text{ m}$ for all six boundary conditions.}
+\label{fig:pond6}
+\end{figure}
+
+Two clear directional shelter bands emerge from the six simulations (Figure~\ref{fig:shelter}):
+\begin{enumerate}
+  \item \textbf{Blocked tower sectors (E, NW, NNW):} Wind retention at $z = 1.0\text{ m}$ is only 5.7\%--6.4\% of $V_{10}$. Even a 4.94~m/s northwest wind (\texttt{bc5-nw}) drops to 0.30~m/s median over the pond and reverses direction locally in the tower wake.
+  \item \textbf{Open lakefront and corridor sectors (S, SW, W):} Wind retention doubles to triples, reaching 12.9\%--16.6\% median and up to 28.4\% peak (\texttt{bc2-s}). Southwesterly (\texttt{bc6-sw}) and westerly (\texttt{bc3-w}) regimes deliver the cleanest everyday sailing breeze (0.57--0.74~m/s median, 0.89--0.90~m/s max).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/shelter-and-heel-6bc.png}
+\caption{Panel~A: Directional wind retention ($z = 1.0\text{ m}$) across the six boundary conditions. Panel~B: Calculated equilibrium heel angle on the 140~mm beam, 650~g bulb, 170~mm draft hull for typical and p90-day winds.}
+\label{fig:shelter}
+\end{figure}
+
+\section{Shallow-Draft Hydrostatics, Sail Sizing, and Governing Limit}
+All vertical coordinates $z$ are measured from the calm waterline ($z = 0$, positive upward).
+With minimum reported pond depth $D_{\min} = 8\text{ in} = 203.2\text{ mm}$ and 33.2~mm bottom clearance, maximum static draft is $T_{\max} = 170.0\text{ mm}$ (48.5\% shallower than a nominal 330~mm DF65).
+
+Using waterplane transverse second moment $I_T = 0.50\,L_{WL}(0.94 B)^3/12$ ($L_{WL} = 0.65\text{ m}$), metacentric radius $BM = I_T / \nabla$, combined vertical center of gravity $z_{CG}$, and metacentric height $GM = z_{CB} + BM - z_{CG}$, the hydrostatic righting moment $RM(\theta) = m_{\text{tot}} g\, GM \sin\theta$ balances close-hauled aerodynamic heeling moment $HM(\theta) = \frac{1}{2}\rho_a V^2 A_{\text{sail}} C_H (z_{CE} - z_{CLR})\cos^2\theta$ ($C_H = 1.10$, $\rho_a = 1.225\text{ kg/m}^3$, $z_{CLR} = -0.50 T$).
+Equilibrium wind speed at $30^\circ$ heel is:
+\begin{equation}
+  V_{30} = \sqrt{\frac{m_{\text{tot}}\,g\,GM\sin 30^\circ}{\frac{1}{2}\,\rho_a\,C_H\,A_{\text{sail}}\,(z_{CE} - z_{CLR})\,\cos^2 30^\circ}}.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\small
+\caption{First-order hydrostatic stability and $30^\circ$ heel wind speed $V_{30}$ (m/s) across hull and rig options (calculations).}
+\label{tab:hydro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Hull / Keel Configuration & $B$ / $T$ (mm) & $m_{\text{bulb}}$ / $m_{\text{tot}}$ (g) & $GM$ (mm) & $RM_{30}$ (N$\cdot$m) & A-Low $V_{30}$ (m/s) & B-Low $V_{30}$ (m/s) \\
+\midrule
+DF65 Baseline & 116.5 / 330 & 550 / 1200 & 112.0 & 0.659 & 3.46 (3.11 stock) & 4.47 \\
+Shallow DF65 & 116.5 / 170 & 550 / 1200 & 38.6 & 0.227 & 2.21 (1.96 stock) & 2.89 \\
+Shallow Heavy Bulb & 116.5 / 170 & 750 / 1400 & 52.1 & 0.358 & 2.77 & 3.62 \\
+Shallow Wider Hull & 140.0 / 170 & 650 / 1300 & 66.0 & 0.421 & \textbf{3.00} & \textbf{3.93} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../west-nested-2026-12-05-v2/report/bounding-tradeoffs.png}
+\caption{Panel~A: $30^\circ$ righting moment versus static draft across the 8~in depth barrier. Panel~B: $30^\circ$ heel wind speed $V_{30}$ versus sail area across Love Park wind regimes (calculations).}
+\label{fig:tradeoffs}
+\end{figure}
+
+\subsection{Refined Governing-Limit Conclusion}
+The six-condition CFD suite sharpens the governing-limit answer into two coupled bounds:
+\begin{enumerate}
+  \item \textbf{Hard upper stability bound (8~in depth barrier):} Limiting static draft to 170~mm cuts narrow-hull DF65 righting moment by 65.5\%. Widening beam to 140~mm with a 650~g bulb and shortening the mast to 760~mm restores $V_{30}$ to 3.00~m/s (A-Low) and 3.93~m/s (B-Low). Under strong southerly storm gusts ($V_{10} = 11\text{--}14\text{ m/s}$ at $S_{\max} = 28.4\%$, giving 3.1--4.0~m/s pond gusts), this shallow-draft stability ceiling governs rig selection.
+  \item \textbf{Everyday operating bound (urban light-air shelter):} Across all six typical Toronto regimes, simulated pond median wind at $z = 1.0\text{ m}$ stays between 0.12 and 0.74~m/s, and even p90-day winds heel the 140~mm / 650~g hull with the Primary A-Low rig to only $0.8^\circ\text{--}8.3^\circ$ (Table~\ref{tab:cfd6}). Keeping full sail area ($\approx 2{,}100\text{ cm}^2$: $1{,}375\text{ cm}^2$ mainsail and $725\text{ cm}^2$ jib on a 760~mm mast) and low wetted-surface drag is therefore critical so the boat moves reliably on everyday sheltered days.
+\end{enumerate}
+
+\section{Next Build Steps}
+\begin{itemize}
+  \item Measure actual Love Park wind speed and direction at 1~m height with a handheld anemometer to check the simulated shelter ratios (especially during south and southwest winds).
+  \item Start the first Rhino hull CAD layout around $L_{OA} = 650\text{ mm}$, $B \approx 140\text{ mm}$, $T_{\max} = 170\text{ mm}$, and 180~mm Bambu A1 mini section splits.
+  \item Run underwater Hawa CFD on the shallow keel fin (110--120~mm span) to size fin chord and limit leeway.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,176 @@
+<!doctype html>
+<!-- Required Notice: Copyright 2026 range-et and contributors. Le Boat — https://github.com/range-et/le-boat. Software licensed under PolyForm Noncommercial 1.0.0. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>006 — Nested wind study and shallow-draft bounding · Le Boat</title><meta name="description" content="006 — Nested wind study and shallow-draft bounding — the experimental Le Boat design and build record.">
+<link rel="stylesheet" href="../assets/monad/monad.css"><link rel="stylesheet" href="../assets/style.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="monad-header site-header"><a class="monad-header__name" href="../index.html">Le Boat</a><nav aria-label="Main"><a href="../index.html#journal">Build journal</a><a href="design-brief.html">About the boat</a><a href="https://github.com/range-et/le-boat">GitHub</a></nav><button class="atomos-btn atomos-btn--ghost atomos-btn--sm" type="button" data-mn-theme-toggle aria-label="Light theme" aria-pressed="false">Light theme</button></header>
+<main id="content" class="document"><a class="back" href="../index.html">← Project home</a><h1>006 — Nested wind study and shallow-draft bounding</h1>
+<p>Date: December 6, 2026<br />
+Entry: 006</p>
+<p>I updated Hawa to <code>main</code> (<code>a108b00</code>), built the Rhino 8 Grasshopper plugin and ran the three-stage Love Park west-wind simulation on CUDA.
+The run linked a 64 m city domain, a 4 m neighbourhood domain and a 0.5 m whole-pond domain using <code>BoundarySeries v2</code>.
+All three stages completed inside Hawa's low-Mach numerical envelope (<code>within-tested-envelope</code>, <code>transfer_eligible: true</code>, zero Mach-exceedance cells).</p>
+<h2>Simulation setup and local adjustments</h2>
+<p>The case used a uniform 5.0 m/s west reference wind (<code>z_ref = 10 m</code>), molecular air viscosity (<code>1.5e-5 m²/s</code>) and lattice Mach <code>0.03</code>.
+Lowering lattice Mach from <code>0.05</code> to <code>0.03</code> kept startup Mach below Hawa's <code>0.10</code> transfer limit.
+Stage C applied water roughness <code>z0 = 0.0002 m</code> over the traced pond footprint and <code>0.01 m</code> elsewhere.</p>
+<p>Two local runtime adjustments were used on this Windows machine.
+Rhino's <code>hawa-py39</code> environment used <code>torch 2.8.0+cu128</code> on an RTX 5070 Ti GPU.
+The installed Grasshopper <code>admission.py</code> default <code>memory_limit_mb</code> was raised from <code>1024</code> to <code>4096 MiB</code>.
+Stage B's north edge was trimmed from <code>Y = 240 m</code> to <code>188 m</code>, and Stage C's east edge was trimmed from <code>X = 45 m</code> to <code>31.5 m</code>.
+Both trims cleared single parent solid blocks while keeping all 27,140 pond probes inside Stage C.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Cell (m)</th>
+<th>Grid</th>
+<th>Buildings</th>
+<th>Steps / Frames</th>
+<th>Time (s)</th>
+<th>Peak Ma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A / City</td>
+<td>64.0</td>
+<td>174 × 95 × 43</td>
+<td>115</td>
+<td>1,600 / 33</td>
+<td>0–354.7</td>
+<td>0.0614</td>
+</tr>
+<tr>
+<td>B / Neighbourhood</td>
+<td>4.0</td>
+<td>121 × 108 × 76</td>
+<td>90</td>
+<td>4,200 / 29</td>
+<td>0–58.2</td>
+<td>0.0665</td>
+</tr>
+<tr>
+<td>C / Whole Pond</td>
+<td>0.5</td>
+<td>154 × 161 × 33</td>
+<td>1</td>
+<td>4,500 / 31</td>
+<td>0–7.79</td>
+<td>0.0099</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Three-stage nested west-wind overview" src="../files/studies/love-park/wind-study/runs/west-nested-2026-12-05-v2/figures/stages-overview.png" /></p>
+<h2>Simulated pond wind results</h2>
+<p>Stage C frames 15–30 (<code>t = 3.90–7.79 s</code>) were sampled at all 6,785 horizontal locations in <code>pond-probes.csv</code> across four heights.
+Downtown towers to the west and northwest shelter the pond heavily.
+Wind speed rises toward the south and southeast lobe of the pond with a slight south-southeast deflection.</p>
+<table>
+<thead>
+<tr>
+<th>Height (m)</th>
+<th>p10 / Median / p90 (m/s)</th>
+<th>Max (m/s)</th>
+<th>Median / 5 m/s</th>
+<th>Mean Ux (m/s)</th>
+<th>Mean Uy (m/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>0.31 / 0.39 / 0.54</td>
+<td>0.61</td>
+<td>7.8%</td>
+<td>+0.39</td>
+<td>−0.07</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>0.37 / 0.47 / 0.64</td>
+<td>0.73</td>
+<td>9.4%</td>
+<td>+0.47</td>
+<td>−0.09</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>0.43 / 0.54 / 0.72</td>
+<td>0.82</td>
+<td>10.7%</td>
+<td>+0.54</td>
+<td>−0.11</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>0.48 / 0.58 / 0.76</td>
+<td>0.87</td>
+<td>11.6%</td>
+<td>+0.57</td>
+<td>−0.17</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Pond wind speed and vectors at 0.5, 1, 2 and 4 m" src="../files/studies/love-park/wind-study/runs/west-nested-2026-12-05-v2/figures/pond-wind-heights.png" /></p>
+<h2>Shallow-draft bounding calculations</h2>
+<p>Using the DragonForce 65 (DF65) as a base reference, I calculated first-order hydrostatic stability and sail heeling limits under the 8 in (<code>203.2 mm</code>) minimum pond depth.
+Allowing <code>33.2 mm</code> bottom clearance sets a maximum static draft of <code>170 mm</code>, a 48.5% reduction from a nominal <code>330 mm</code> DF65 draft.</p>
+<p><strong>Governing limit:</strong> shallow-draft righting moment under the 8 in depth barrier.
+On a narrow <code>116.5 mm</code> DF65 hull with a <code>550 g</code> bulb, cutting draft to <code>170 mm</code> lowers metacentric height <code>GM</code> by 65.5% (from <code>112.0 mm</code> to <code>38.6 mm</code>).
+Righting moment at 30° heel drops from <code>0.659 N·m</code> to <code>0.227 N·m</code>.
+A stock tall DF65 A-rig (<code>2,226 cm²</code>, <code>915 mm</code> mast) reaches 30° heel at <code>1.96 m/s</code>, leaving little margin for gusts or unsheltered south lakefront wind.</p>
+<p>Widening the hull beam to about <code>140 mm</code> (still fitting the 180 mm Bambu A1 mini plate) with a <code>650 g</code> bulb (<code>1,300 g</code> total mass) raises <code>GM</code> to <code>66.0 mm</code> and 30° righting moment to <code>0.421 N·m</code>.
+Lowering mast height by about 17–20% while keeping the DF65 two-sail split (65.5% mainsail, 34.5% jib) preserves light-air area and restores gust margin.</p>
+<table>
+<thead>
+<tr>
+<th>Rig</th>
+<th>Total area (cm²)</th>
+<th>Mainsail (cm²)</th>
+<th>Jib (cm²)</th>
+<th>Mast above deck (mm)</th>
+<th>V30 on 140 mm / 650 g hull (m/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DF65 Stock A-Rig (ref.)</td>
+<td>2,226</td>
+<td>1,460</td>
+<td>766</td>
+<td>915</td>
+<td>2.67 (3.11 at 330 mm draft)</td>
+</tr>
+<tr>
+<td>Primary A-Low (sheltered)</td>
+<td>2,100</td>
+<td>1,375</td>
+<td>725</td>
+<td>760</td>
+<td>3.00</td>
+</tr>
+<tr>
+<td>Gust B-Low (high / south)</td>
+<td>1,420</td>
+<td>930</td>
+<td>490</td>
+<td>615</td>
+<td>3.93</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Righting moment and sail-sizing bounding tradeoffs" src="../files/studies/love-park/wind-study/runs/west-nested-2026-12-05-v2/report/bounding-tradeoffs.png" /></p>
+<h2>Limits and next work</h2>
+<p>These CFD outputs and hydrostatic numbers are experimental and unvalidated.
+The simulation models west wind only on flat ground with rigid water and no trees.
+Stage C's <code>3.90 s</code> averaging window is too short for converged turbulence statistics.
+Planned work includes physical anemometer checks at Love Park (especially during south winds), multi-direction CFD runs, underwater keel CFD for leeway control and the first hull CAD model.</p>
+<p>AI use: Antigravity updated and installed Hawa on CUDA, ran the Rhino Grasshopper simulation, wrote the bounding calculations, compiled the LaTeX report and prepared this entry.</p>
+<p>Contains information licensed under the Open Government Licence – Toronto.<br />
+© OpenStreetMap contributors, ODbL 1.0.</p>
+<p><a href="../files/studies/love-park/wind-study/runs/west-nested-2026-12-05-v2/report/love-park-wind-and-bounding-study.pdf">Compiled LaTeX PDF report</a> · <a href="../files/studies/love-park/wind-study/runs/west-nested-2026-12-05-v2/report/love-park-wind-and-bounding-study.tex">LaTeX source</a> · <a href="../files/studies/love-park/wind-study/runs/west-nested-2026-12-05-v2/summary.json">Run summary JSON</a> · <a href="../files/studies/love-park/wind-study/runs/west-nested-2026-12-05-v2/report/bounding-numbers.json">Bounding numbers JSON</a></p></main>
+<footer><span>Le Boat · Toronto</span><a href="LICENSE.html">Licenses & attribution</a><a href="THIRD_PARTY_NOTICES.html">Third-party notices</a><a href="DISCLAIMER.html">Experimental-use notice</a></footer>
+<script src="../assets/monad/monad.js"></script>
+</body></html>

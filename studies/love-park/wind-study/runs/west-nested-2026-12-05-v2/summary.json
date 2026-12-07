@@ -1,0 +1,83 @@
+{
+  "run_name": "west-nested-2026-12-05-v2",
+  "status": "experimental-simulation-complete",
+  "scope_note": "Experimental unvalidated neutral-external LBM simulation in Rhino/Hawa on CUDA. Not physically validated; short Stage C averaging window (3.90 s) is insufficient for converged turbulence statistics.",
+  "hawa_commit": "a108b00",
+  "local_runtime_overrides": [
+    "Rhino hawa-py39 upgraded from torch==2.8.0+cpu to torch==2.8.0+cu128 (NVIDIA GeForce RTX 5070 Ti)",
+    "Installed Grasshopper admission.py default memory_limit_mb raised from 1024 to 4096 MiB"
+  ],
+  "domain_adjustments": [
+    "Stage B north boundary trimmed from Y=240 m to Y=188 m to avoid one 64 m 2x2x2 solid parent block",
+    "Stage C east boundary trimmed from X=45 m to X=31.5 m to avoid a 4 m solid parent block while keeping the entire pond footprint inside"
+  ],
+  "stage_c_averaging_window_s": [
+    3.8971,
+    7.7942
+  ],
+  "stage_c_frames_averaged": 16,
+  "pond_probes_by_height": {
+    "0.5m": {
+      "valid_probes": 6785,
+      "speed_m_s_quantiles_p10_p50_p90": [
+        0.305,
+        0.3911,
+        0.5373
+      ],
+      "speed_m_s_mean": 0.4067,
+      "speed_m_s_max": 0.6148,
+      "speed_ratio_to_5ms_median": 0.0782,
+      "mean_ux_m_s": 0.3936,
+      "mean_uy_m_s": -0.0731,
+      "reverse_x_flow_fraction": 0.0
+    },
+    "1m": {
+      "valid_probes": 6785,
+      "speed_m_s_quantiles_p10_p50_p90": [
+        0.3726,
+        0.469,
+        0.6375
+      ],
+      "speed_m_s_mean": 0.4878,
+      "speed_m_s_max": 0.7273,
+      "speed_ratio_to_5ms_median": 0.0938,
+      "mean_ux_m_s": 0.4713,
+      "mean_uy_m_s": -0.0939,
+      "reverse_x_flow_fraction": 0.0
+    },
+    "2m": {
+      "valid_probes": 6785,
+      "speed_m_s_quantiles_p10_p50_p90": [
+        0.4311,
+        0.5353,
+        0.7227
+      ],
+      "speed_m_s_mean": 0.557,
+      "speed_m_s_max": 0.8234,
+      "speed_ratio_to_5ms_median": 0.1071,
+      "mean_ux_m_s": 0.5372,
+      "mean_uy_m_s": -0.1142,
+      "reverse_x_flow_fraction": 0.0
+    },
+    "4m": {
+      "valid_probes": 6785,
+      "speed_m_s_quantiles_p10_p50_p90": [
+        0.4789,
+        0.5776,
+        0.7649
+      ],
+      "speed_m_s_mean": 0.6013,
+      "speed_m_s_max": 0.8732,
+      "speed_ratio_to_5ms_median": 0.1155,
+      "mean_ux_m_s": 0.5702,
+      "mean_uy_m_s": -0.167,
+      "reverse_x_flow_fraction": 0.0
+    }
+  },
+  "outputs": {
+    "case_gh": "C:\\Users\\range\\Desktop\\le-boat\\studies\\love-park\\wind-study\\runs\\west-nested-2026-12-05-v2\\case.gh",
+    "pond_probe_means_csv": "C:\\Users\\range\\Desktop\\le-boat\\studies\\love-park\\wind-study\\runs\\west-nested-2026-12-05-v2\\pond-probe-means.csv",
+    "figure_png": "C:\\Users\\range\\Desktop\\le-boat\\studies\\love-park\\wind-study\\runs\\west-nested-2026-12-05-v2\\figures\\pond-wind-heights.png",
+    "quality_reports_json": "C:\\Users\\range\\Desktop\\le-boat\\studies\\love-park\\wind-study\\runs\\west-nested-2026-12-05-v2\\quality-reports.json"
+  }
+}

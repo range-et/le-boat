@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Required Notice: Copyright 2026 range-et and contributors. Le Boat — https://github.com/range-et/le-boat. Software licensed under PolyForm Noncommercial 1.0.0. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>007 — Six-condition Toronto wind basis · Le Boat</title><meta name="description" content="007 — Six-condition Toronto wind basis — the experimental Le Boat design and build record.">
+<link rel="stylesheet" href="../assets/monad/monad.css"><link rel="stylesheet" href="../assets/style.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="monad-header site-header"><a class="monad-header__name" href="../index.html">Le Boat</a><nav aria-label="Main"><a href="../index.html#journal">Build journal</a><a href="design-brief.html">About the boat</a><a href="https://github.com/range-et/le-boat">GitHub</a></nav><button class="atomos-btn atomos-btn--ghost atomos-btn--sm" type="button" data-mn-theme-toggle aria-label="Light theme" aria-pressed="false">Light theme</button></header>
+<main id="content" class="document"><a class="back" href="../index.html">← Project home</a><h1>007 — Six-condition Toronto wind basis</h1>
+<p>Date: December 6, 2026<br />
+Entry: 007</p>
+<p>I pulled five years of hourly 10 m wind data for Love Park (2020–2024, 43,848 hours, Open-Meteo ERA5 reanalysis) to build a local wind rose.
+PCA on the horizontal flow vectors <code>(u, v)</code> identified two main axes: <code>PC1</code> (56.7% variance, 19.3° WSW–ENE along the lakefront) and <code>PC2</code> (43.3% variance, 109.3° NNW–SSE cross-shore).
+K-means clustering in <code>(u, v)</code> space selected six representative boundary conditions that span the local wind rose.</p>
+<p><img alt="Love Park 10 m wind rose, PCA axes and six boundary conditions" src="../files/studies/love-park/wind-study/climate-2020-2024/toronto-wind-rose-pca.png" /></p>
+<h2>Six nested Hawa CUDA simulations</h2>
+<p>Each boundary condition ran through a three-stage nested Hawa CFD chain in Rhino 8 Grasshopper on CUDA (<code>64 m</code> rotated city, <code>4 m</code> neighbourhood and <code>0.5 m</code> whole pond).
+Conditions <code>bc1</code>–<code>bc5</code> ran at lattice Mach <code>0.03</code>, and <code>bc6-sw</code> ran at <code>0.02</code> to keep local Mach below Hawa's <code>0.10</code> transfer limit.
+All six runs completed with <code>within-tested-envelope</code> numerical status and <code>transfer_eligible: true</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>From (deg)</th>
+<th>V10 (m/s)</th>
+<th>Apr–Nov daytime</th>
+<th>Pond z = 1 m med / max (m/s)</th>
+<th>Retention S50 / Smax</th>
+<th>A-Low p90 heel (deg)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bc1-nnw</code></td>
+<td>NNW (345.5)</td>
+<td>1.83</td>
+<td>13.8%</td>
+<td>0.12 / 0.24</td>
+<td>6.4% / 13.1%</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td><code>bc2-s</code></td>
+<td>S (174.9)</td>
+<td>2.15</td>
+<td>29.1%</td>
+<td>0.36 / 0.61</td>
+<td>16.6% / 28.4%</td>
+<td>5.3</td>
+</tr>
+<tr>
+<td><code>bc3-w</code></td>
+<td>W (265.9)</td>
+<td>4.46</td>
+<td>13.8%</td>
+<td>0.57 / 0.89</td>
+<td>12.9% / 20.0%</td>
+<td>8.3</td>
+</tr>
+<tr>
+<td><code>bc4-e</code></td>
+<td>E (80.4)</td>
+<td>4.19</td>
+<td>17.1%</td>
+<td>0.24 / 0.27</td>
+<td>5.7% / 6.4%</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td><code>bc5-nw</code></td>
+<td>NW (325.6)</td>
+<td>4.94</td>
+<td>12.5%</td>
+<td>0.30 / 0.40</td>
+<td>6.1% / 8.1%</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td><code>bc6-sw</code></td>
+<td>SW (214.0)</td>
+<td>5.48</td>
+<td>13.7%</td>
+<td>0.74 / 0.90</td>
+<td>13.5% / 16.4%</td>
+<td>6.7</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Six-condition pond wind basis at 1 m height" src="../files/studies/love-park/wind-study/runs/suite-6bc-2026-12-06/figures/pond-6bc-comparison.png" /></p>
+<h2>Directional shelter and refined governing limit</h2>
+<p>The six simulations separate Love Park into two clear directional shelter bands.
+Blocked tower sectors (<code>E</code>, <code>NW</code>, <code>NNW</code>) retain only 5.7–6.4% of 10 m wind at 1 m height over the pond.
+Open lakefront and corridor sectors (<code>S</code>, <code>SW</code>, <code>W</code>) retain 12.9–16.6% median and up to 28.4% peak (<code>bc2-s</code>).</p>
+<p><img alt="Directional wind retention and shallow-hull heel across the six conditions" src="../files/studies/love-park/wind-study/runs/suite-6bc-2026-12-06/figures/shelter-and-heel-6bc.png" /></p>
+<p>Across all six typical Toronto regimes, simulated pond median wind stays between <code>0.12</code> and <code>0.74 m/s</code>.
+Even 90th-percentile regional wind days heel the <code>140 mm</code> beam, <code>650 g</code> bulb, <code>170 mm</code> draft hull with the Primary <code>A-Low</code> (<code>2,100 cm²</code>, <code>760 mm</code> mast) rig to only <code>0.8°–8.3°</code>.
+The 8 in (<code>203.2 mm</code>) pond depth barrier still sets the hard upper stability ceiling (<code>V30 = 3.00 m/s</code> on <code>A-Low</code>, <code>3.93 m/s</code> on <code>B-Low</code>) during strong southerly storm gusts (<code>11–14 m/s</code> regional).
+Everyday light-air shelter makes keeping full <code>A-Low</code> sail area and low wetted-surface drag essential for regular sailing.</p>
+<h2>Limits and next work</h2>
+<p>Reanalysis wind inputs, CFD flow fields and hydrostatic calculations are experimental and unvalidated.
+The simulations omit trees, terrain slope and water waves, and use short Stage C averaging windows.
+Next steps are handheld anemometer checks at Love Park, the first 650 mm × 140 mm hull CAD layout in Rhino and underwater keel CFD.</p>
+<p>AI use: Antigravity fetched the Open-Meteo ERA5 wind dataset, ran PCA and K-means clustering, executed all six nested Hawa CUDA runs in Rhino Grasshopper, compiled the expanded LaTeX PDF and wrote this entry.</p>
+<p>Contains information licensed under the Open Government Licence – Toronto.<br />
+© OpenStreetMap contributors, ODbL 1.0. Weather reanalysis data from Open-Meteo (ERA5).</p>
+<p><a href="../files/studies/love-park/wind-study/runs/suite-6bc-2026-12-06/report/love-park-6bc-wind-and-bounding-report.pdf">Compiled 6-condition LaTeX PDF report</a> · <a href="../files/studies/love-park/wind-study/runs/suite-6bc-2026-12-06/report/love-park-6bc-wind-and-bounding-report.tex">LaTeX source</a> · <a href="../files/studies/love-park/wind-study/runs/suite-6bc-2026-12-06/suite-summary.json">Suite summary JSON</a> · <a href="../files/studies/love-park/wind-study/climate-2020-2024/wind-rose-summary.json">Wind rose summary JSON</a></p></main>
+<footer><span>Le Boat · Toronto</span><a href="LICENSE.html">Licenses & attribution</a><a href="THIRD_PARTY_NOTICES.html">Third-party notices</a><a href="DISCLAIMER.html">Experimental-use notice</a></footer>
+<script src="../assets/monad/monad.js"></script>
+</body></html>

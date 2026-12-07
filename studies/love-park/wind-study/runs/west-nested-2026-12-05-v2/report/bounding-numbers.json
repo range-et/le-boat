@@ -1,0 +1,226 @@
+{
+  "depth_barrier_mm": 203.2,
+  "max_static_draft_mm": 170.0,
+  "configurations": [
+    {
+      "name": "DF65 Baseline (330 mm draft)",
+      "beam_mm": 116.5,
+      "draft_mm": 330.0,
+      "m_hull_rig_g": 650.0,
+      "m_bulb_g": 550.0,
+      "m_total_g": 1200.0,
+      "bm_mm": 29.6,
+      "z_cb_mm": -16.0,
+      "z_m_mm": 13.6,
+      "z_bulb_mm": -315.0,
+      "z_cg_mm": -98.3,
+      "gm_mm": 112.0,
+      "rm_30_nm": 0.6591,
+      "rm_45_nm": 0.9321,
+      "z_clr_mm": -165.0
+    },
+    {
+      "name": "Shallow DF65 (170 mm, 550 g bulb)",
+      "beam_mm": 116.5,
+      "draft_mm": 170.0,
+      "m_hull_rig_g": 650.0,
+      "m_bulb_g": 550.0,
+      "m_total_g": 1200.0,
+      "bm_mm": 29.6,
+      "z_cb_mm": -16.0,
+      "z_m_mm": 13.6,
+      "z_bulb_mm": -155.0,
+      "z_cg_mm": -25.0,
+      "gm_mm": 38.6,
+      "rm_30_nm": 0.2274,
+      "rm_45_nm": 0.3216,
+      "z_clr_mm": -85.0
+    },
+    {
+      "name": "Shallow Heavy Bulb (170 mm, 750 g bulb)",
+      "beam_mm": 116.5,
+      "draft_mm": 170.0,
+      "m_hull_rig_g": 650.0,
+      "m_bulb_g": 750.0,
+      "m_total_g": 1400.0,
+      "bm_mm": 25.4,
+      "z_cb_mm": -16.8,
+      "z_m_mm": 8.6,
+      "z_bulb_mm": -155.0,
+      "z_cg_mm": -43.6,
+      "gm_mm": 52.1,
+      "rm_30_nm": 0.358,
+      "rm_45_nm": 0.5063,
+      "z_clr_mm": -85.0
+    },
+    {
+      "name": "Shallow Wider Hull (170 mm, 140 mm beam, 650 g bulb)",
+      "beam_mm": 140.0,
+      "draft_mm": 170.0,
+      "m_hull_rig_g": 650.0,
+      "m_bulb_g": 650.0,
+      "m_total_g": 1300.0,
+      "bm_mm": 47.5,
+      "z_cb_mm": -16.4,
+      "z_m_mm": 31.0,
+      "z_bulb_mm": -155.0,
+      "z_cg_mm": -35.0,
+      "gm_mm": 66.0,
+      "rm_30_nm": 0.4212,
+      "rm_45_nm": 0.5956,
+      "z_clr_mm": -85.0
+    }
+  ],
+  "rigs": [
+    {
+      "name": "DF65 Stock A-Rig",
+      "area_cm2": 2226,
+      "main_cm2": 1460,
+      "jib_cm2": 766,
+      "mast_mm": 915,
+      "z_ce_mm": 440
+    },
+    {
+      "name": "Low-Aspect A-Rig (Primary)",
+      "area_cm2": 2100,
+      "main_cm2": 1375,
+      "jib_cm2": 725,
+      "mast_mm": 760,
+      "z_ce_mm": 355
+    },
+    {
+      "name": "Low-Aspect B-Rig (Gust / South)",
+      "area_cm2": 1420,
+      "main_cm2": 930,
+      "jib_cm2": 490,
+      "mast_mm": 615,
+      "z_ce_mm": 295
+    }
+  ],
+  "heel_30_matrix": {
+    "DF65 Baseline (330 mm draft)": {
+      "DF65 Stock A-Rig": {
+        "h_arm_mm": 605.0,
+        "v_heel_30_m_s": 3.11,
+        "v_heel_30_kt": 6.05
+      },
+      "Low-Aspect A-Rig (Primary)": {
+        "h_arm_mm": 520.0,
+        "v_heel_30_m_s": 3.46,
+        "v_heel_30_kt": 6.72
+      },
+      "Low-Aspect B-Rig (Gust / South)": {
+        "h_arm_mm": 460.0,
+        "v_heel_30_m_s": 4.47,
+        "v_heel_30_kt": 8.69
+      }
+    },
+    "Shallow DF65 (170 mm, 550 g bulb)": {
+      "DF65 Stock A-Rig": {
+        "h_arm_mm": 525.0,
+        "v_heel_30_m_s": 1.96,
+        "v_heel_30_kt": 3.81
+      },
+      "Low-Aspect A-Rig (Primary)": {
+        "h_arm_mm": 440.0,
+        "v_heel_30_m_s": 2.21,
+        "v_heel_30_kt": 4.29
+      },
+      "Low-Aspect B-Rig (Gust / South)": {
+        "h_arm_mm": 380.0,
+        "v_heel_30_m_s": 2.89,
+        "v_heel_30_kt": 5.61
+      }
+    },
+    "Shallow Heavy Bulb (170 mm, 750 g bulb)": {
+      "DF65 Stock A-Rig": {
+        "h_arm_mm": 525.0,
+        "v_heel_30_m_s": 2.46,
+        "v_heel_30_kt": 4.79
+      },
+      "Low-Aspect A-Rig (Primary)": {
+        "h_arm_mm": 440.0,
+        "v_heel_30_m_s": 2.77,
+        "v_heel_30_kt": 5.38
+      },
+      "Low-Aspect B-Rig (Gust / South)": {
+        "h_arm_mm": 380.0,
+        "v_heel_30_m_s": 3.62,
+        "v_heel_30_kt": 7.04
+      }
+    },
+    "Shallow Wider Hull (170 mm, 140 mm beam, 650 g bulb)": {
+      "DF65 Stock A-Rig": {
+        "h_arm_mm": 525.0,
+        "v_heel_30_m_s": 2.67,
+        "v_heel_30_kt": 5.19
+      },
+      "Low-Aspect A-Rig (Primary)": {
+        "h_arm_mm": 440.0,
+        "v_heel_30_m_s": 3.0,
+        "v_heel_30_kt": 5.84
+      },
+      "Low-Aspect B-Rig (Gust / South)": {
+        "h_arm_mm": 380.0,
+        "v_heel_30_m_s": 3.93,
+        "v_heel_30_kt": 7.64
+      }
+    }
+  },
+  "wind_regimes": [
+    {
+      "regime": "Low day (west, sheltered)",
+      "v_ref_10m": 2.5,
+      "v_pond_med": 0.22,
+      "v_pond_gust": 0.36,
+      "source": "Scaled from Hawa west-wind run"
+    },
+    {
+      "regime": "Average day (west, sheltered)",
+      "v_ref_10m": 5.0,
+      "v_pond_med": 0.43,
+      "v_pond_gust": 0.73,
+      "source": "Hawa west-wind run (z = 0.5-1 m)"
+    },
+    {
+      "regime": "High day (west, sheltered)",
+      "v_ref_10m": 11.0,
+      "v_pond_med": 0.95,
+      "v_pond_gust": 1.6,
+      "source": "Scaled from Hawa west-wind run"
+    },
+    {
+      "regime": "Unsheltered / south lakefront gust",
+      "v_ref_10m": 8.0,
+      "v_pond_med": 3.2,
+      "v_pond_gust": 4.2,
+      "source": "Estimated (S = 0.40-0.52, unsimulated)"
+    }
+  ],
+  "light_wind_propulsion": [
+    {
+      "regime": "Low day (west, sheltered)",
+      "v_pond_med_m_s": 0.22,
+      "drive_force_N": 0.0025,
+      "est_boat_speed_m_s": 0.08
+    },
+    {
+      "regime": "Average day (west, sheltered)",
+      "v_pond_med_m_s": 0.43,
+      "drive_force_N": 0.0095,
+      "est_boat_speed_m_s": 0.16
+    },
+    {
+      "regime": "High day (west, sheltered)",
+      "v_pond_med_m_s": 0.95,
+      "drive_force_N": 0.0464,
+      "est_boat_speed_m_s": 0.36
+    },
+    {
+      "regime": "Unsheltered / south lakefront gust",
+      "v_pond_med_m_s": 3.2,
+      "drive_force_N": 0.5268,
+      "est_boat_speed_m_s": 1.21
+    }
+  ]
+}

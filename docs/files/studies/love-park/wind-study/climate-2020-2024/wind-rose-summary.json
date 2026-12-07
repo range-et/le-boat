@@ -1,0 +1,124 @@
+{
+  "source": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
+  "coordinates": {
+    "lat": 43.64073,
+    "lon": -79.37982
+  },
+  "period": "2020-01-01 to 2024-12-31",
+  "total_hours": 43848,
+  "sailing_hours_apr_nov_08_20": 15860,
+  "speed_10m_quantiles_all_m_s": {
+    "p10": 1.64,
+    "p25": 2.4,
+    "p50": 3.54,
+    "p75": 5.02,
+    "p90": 6.46,
+    "mean": 3.84
+  },
+  "pca": {
+    "mean_uv_m_s": [
+      0.914,
+      -0.058
+    ],
+    "explained_variance_ratio": [
+      0.5666,
+      0.4334
+    ],
+    "pc1_vector_uv": [
+      -0.944,
+      -0.3299
+    ],
+    "pc2_vector_uv": [
+      0.3299,
+      -0.944
+    ],
+    "pc1_axis_flow_deg": 19.3
+  },
+  "boundary_conditions": [
+    {
+      "id": "bc1-nnw",
+      "compass_from": "NNW",
+      "met_from_deg": 345.5,
+      "flow_angle_deg": 284.5,
+      "u_east_m_s": 0.459,
+      "v_north_m_s": -1.773,
+      "speed_10m_m_s": 1.83,
+      "speed_p90_m_s": 3.4,
+      "gust_median_m_s": 4.5,
+      "share_all_hours_pct": 23.5,
+      "share_sailing_hours_pct": 13.83,
+      "hours_count": 10304
+    },
+    {
+      "id": "bc2-s",
+      "compass_from": "S",
+      "met_from_deg": 174.9,
+      "flow_angle_deg": 95.1,
+      "u_east_m_s": -0.19,
+      "v_north_m_s": 2.139,
+      "speed_10m_m_s": 2.15,
+      "speed_p90_m_s": 3.94,
+      "gust_median_m_s": 5.6,
+      "share_all_hours_pct": 18.81,
+      "share_sailing_hours_pct": 29.07,
+      "hours_count": 8250
+    },
+    {
+      "id": "bc3-w",
+      "compass_from": "W",
+      "met_from_deg": 265.9,
+      "flow_angle_deg": 4.1,
+      "u_east_m_s": 4.445,
+      "v_north_m_s": 0.316,
+      "speed_10m_m_s": 4.46,
+      "speed_p90_m_s": 7.08,
+      "gust_median_m_s": 8.5,
+      "share_all_hours_pct": 17.37,
+      "share_sailing_hours_pct": 13.84,
+      "hours_count": 7615
+    },
+    {
+      "id": "bc4-e",
+      "compass_from": "E",
+      "met_from_deg": 80.4,
+      "flow_angle_deg": 189.6,
+      "u_east_m_s": -4.131,
+      "v_north_m_s": -0.7,
+      "speed_10m_m_s": 4.19,
+      "speed_p90_m_s": 6.76,
+      "gust_median_m_s": 8.1,
+      "share_all_hours_pct": 15.72,
+      "share_sailing_hours_pct": 17.05,
+      "hours_count": 6891
+    },
+    {
+      "id": "bc5-nw",
+      "compass_from": "NW",
+      "met_from_deg": 325.6,
+      "flow_angle_deg": 304.4,
+      "u_east_m_s": 2.792,
+      "v_north_m_s": -4.07,
+      "speed_10m_m_s": 4.94,
+      "speed_p90_m_s": 7.08,
+      "gust_median_m_s": 9.5,
+      "share_all_hours_pct": 12.85,
+      "share_sailing_hours_pct": 12.5,
+      "hours_count": 5634
+    },
+    {
+      "id": "bc6-sw",
+      "compass_from": "SW",
+      "met_from_deg": 214.0,
+      "flow_angle_deg": 56.0,
+      "u_east_m_s": 3.066,
+      "v_north_m_s": 4.547,
+      "speed_10m_m_s": 5.48,
+      "speed_p90_m_s": 7.75,
+      "gust_median_m_s": 10.5,
+      "share_all_hours_pct": 11.75,
+      "share_sailing_hours_pct": 13.71,
+      "hours_count": 5154
+    }
+  ],
+  "figure": "C:\\Users\\range\\Desktop\\le-boat\\studies\\love-park\\wind-study\\climate-2020-2024\\toronto-wind-rose-pca.png"
+}

@@ -1,0 +1,442 @@
+{
+  "A / city / numerical quality": {
+    "policy": "hawa-low-mach-v1",
+    "status": "within-tested-envelope",
+    "current_status": "within-tested-envelope",
+    "reasons": [],
+    "trigger": null,
+    "iteration": 1600,
+    "time_seconds": 354.7240053901061,
+    "max_lattice_mach": 0.05505774915218353,
+    "peak_sampled_lattice_mach": 0.0613609179854393,
+    "peak_sampled_lattice_mach_iteration": 15,
+    "peak_sampled_density_deviation": 0.016108989715576172,
+    "peak_sampled_density_deviation_iteration": 5,
+    "mach_exceedance_cells": 0,
+    "max_density_deviation": 0.0013564825057983398,
+    "boundary_method": "shifted-links-v1",
+    "boundary_diagnostics": {
+      "method": "shifted-links-v1",
+      "body_links": 2058,
+      "external_links": 40850,
+      "ownership": "one writer per incoming link; halo solids before exterior, then ground/lid",
+      "nonreflecting": false,
+      "incoming_open_links": 0,
+      "external_mass_exchange_lu": -0.5690253376960754,
+      "fluid_storage_change_lu": -0.5696756839752197,
+      "mass_budget_residual_lu": -0.0006503462791442871,
+      "regularized_exterior_nodes": 8170,
+      "nodal_mass_exchange_lu": 0.015806198120117188
+    },
+    "collision_method": "shifted-regularized-sgs-v1",
+    "finite": true,
+    "positive_density": true,
+    "boundary_flux": null,
+    "backflow": null,
+    "physical_model_status": "unvalidated-neutral-external",
+    "wall_diagnostics": {
+      "method": "halfway-specular-stress-v1",
+      "mean_traction_on_fluid_pa": [
+        -0.09292437136173248,
+        -0.0003469727234914899,
+        0.0
+      ],
+      "wall_impulse_lu": [
+        -0.015046920627355576,
+        -5.618408613372594e-05,
+        0.0
+      ],
+      "wall_mass_exchange_lu": null,
+      "sample_height_m": 32.0,
+      "atmospheric_validation": false
+    },
+    "dissipation_storage": {
+      "policy": "hawa-storage-dissipation-v2",
+      "storage_dtype": "float32",
+      "unit_roundoff": 5.960464477539063e-08,
+      "ratio_threshold": 10.0,
+      "device": "cuda",
+      "arithmetic_qualified": false,
+      "model_resolved_share": 0.9992270784832368,
+      "model_status": "indeterminate-device-arithmetic",
+      "molecular_resolved_share": 0.0,
+      "molecular_status": "below-storage-precision",
+      "scope": "Storage representation of collision dissipation only; not accuracy or atmospheric validation"
+    },
+    "cadence_steps": 5,
+    "transfer_eligible": true,
+    "transfer_scope": "experimental-neutral-nesting",
+    "absolute_time_seconds": 354.7240053901061,
+    "scope": "Sampled low-Mach envelope only; not convergence, atmospheric validation or conservation certification"
+  },
+  "B / neighbourhood / numerical quality": {
+    "policy": "hawa-low-mach-v1",
+    "status": "within-tested-envelope",
+    "current_status": "within-tested-envelope",
+    "reasons": [],
+    "trigger": null,
+    "iteration": 4200,
+    "time_seconds": 58.19690713431428,
+    "max_lattice_mach": 0.06174158304929733,
+    "peak_sampled_lattice_mach": 0.06648189574480057,
+    "peak_sampled_lattice_mach_iteration": 50,
+    "peak_sampled_density_deviation": 0.03389143943786621,
+    "peak_sampled_density_deviation_iteration": 5,
+    "mach_exceedance_cells": 0,
+    "max_density_deviation": 0.007896900177001953,
+    "boundary_method": "shifted-links-v1",
+    "boundary_diagnostics": {
+      "method": "shifted-links-v1",
+      "body_links": 183547,
+      "external_links": 226966,
+      "ownership": "one writer per incoming link; halo solids before exterior, then ground/lid",
+      "nonreflecting": false,
+      "incoming_open_links": 88437,
+      "external_mass_exchange_lu": -0.13022613525390625,
+      "fluid_storage_change_lu": -0.1186685562133789,
+      "mass_budget_residual_lu": 0.011557579040527344,
+      "regularized_exterior_nodes": 45005,
+      "nodal_mass_exchange_lu": 1.6163196563720703
+    },
+    "collision_method": "shifted-regularized-sgs-v1",
+    "finite": true,
+    "positive_density": true,
+    "boundary_flux": null,
+    "backflow": null,
+    "physical_model_status": "unvalidated-neutral-external",
+    "wall_diagnostics": {
+      "method": "halfway-specular-stress-v1",
+      "mean_traction_on_fluid_pa": [
+        -0.006623490247875452,
+        -0.0034202251117676497,
+        0.0
+      ],
+      "wall_impulse_lu": [
+        -0.0008478931849822402,
+        -0.0004378334851935506,
+        0.0
+      ],
+      "wall_mass_exchange_lu": null,
+      "sample_height_m": 2.0,
+      "atmospheric_validation": false
+    },
+    "dissipation_storage": {
+      "policy": "hawa-storage-dissipation-v2",
+      "storage_dtype": "float32",
+      "unit_roundoff": 5.960464477539063e-08,
+      "ratio_threshold": 10.0,
+      "device": "cuda",
+      "arithmetic_qualified": false,
+      "model_resolved_share": 0.9999864898617274,
+      "model_status": "indeterminate-device-arithmetic",
+      "molecular_resolved_share": 0.0,
+      "molecular_status": "below-storage-precision",
+      "scope": "Storage representation of collision dissipation only; not accuracy or atmospheric validation"
+    },
+    "cadence_steps": 5,
+    "transfer_eligible": true,
+    "transfer_scope": "experimental-neutral-nesting",
+    "absolute_time_seconds": 246.64403499780815,
+    "scope": "Sampled low-Mach envelope only; not convergence, atmospheric validation or conservation certification"
+  },
+  "C / whole pond / numerical quality": {
+    "policy": "hawa-low-mach-v1",
+    "status": "within-tested-envelope",
+    "current_status": "within-tested-envelope",
+    "reasons": [],
+    "trigger": null,
+    "iteration": 4500,
+    "time_seconds": 7.794228634059948,
+    "max_lattice_mach": 0.009564015083014965,
+    "peak_sampled_lattice_mach": 0.009882254526019096,
+    "peak_sampled_lattice_mach_iteration": 0,
+    "peak_sampled_density_deviation": 0.0005232095718383789,
+    "peak_sampled_density_deviation_iteration": 10,
+    "mach_exceedance_cells": 0,
+    "max_density_deviation": 0.000302731990814209,
+    "boundary_method": "shifted-links-v1",
+    "boundary_diagnostics": {
+      "method": "shifted-links-v1",
+      "body_links": 384,
+      "external_links": 226751,
+      "ownership": "one writer per incoming link; halo solids before exterior, then ground/lid",
+      "nonreflecting": false,
+      "incoming_open_links": 151661,
+      "external_mass_exchange_lu": 0.008561849594116211,
+      "fluid_storage_change_lu": 0.008593344129621983,
+      "mass_budget_residual_lu": 3.149453550577164e-05,
+      "regularized_exterior_nodes": 44782,
+      "nodal_mass_exchange_lu": 0.1924114227294922
+    },
+    "collision_method": "shifted-regularized-sgs-v1",
+    "finite": true,
+    "positive_density": true,
+    "boundary_flux": null,
+    "backflow": null,
+    "physical_model_status": "unvalidated-neutral-external",
+    "wall_diagnostics": {
+      "method": "halfway-specular-stress-v1",
+      "mean_traction_on_fluid_pa": [
+        -0.0017647083150222898,
+        -0.00015413638902828097,
+        0.0
+      ],
+      "wall_impulse_lu": [
+        -0.00042861231486313045,
+        -3.743664638022892e-05,
+        0.0
+      ],
+      "wall_mass_exchange_lu": null,
+      "sample_height_m": 0.25,
+      "atmospheric_validation": false
+    },
+    "dissipation_storage": {
+      "policy": "hawa-storage-dissipation-v2",
+      "storage_dtype": "float32",
+      "unit_roundoff": 5.960464477539063e-08,
+      "ratio_threshold": 10.0,
+      "device": "cuda",
+      "arithmetic_qualified": false,
+      "model_resolved_share": 0.9729881434913249,
+      "model_status": "indeterminate-device-arithmetic",
+      "molecular_resolved_share": 0.0,
+      "molecular_status": "below-storage-precision",
+      "scope": "Storage representation of collision dissipation only; not accuracy or atmospheric validation"
+    },
+    "cadence_steps": 5,
+    "transfer_eligible": true,
+    "transfer_scope": "experimental-neutral-nesting",
+    "absolute_time_seconds": 225.33981006471097,
+    "scope": "Sampled low-Mach envelope only; not convergence, atmospheric validation or conservation certification"
+  },
+  "A / city / sampling quality": {
+    "samples": 33,
+    "duration_seconds": 354.7240053901061,
+    "frame_interval_seconds": 11.085125168440815,
+    "mean_velocity": [
+      [
+        0.8035381615378282,
+        -1.4652751987789294,
+        -0.11647206784027793
+      ]
+    ],
+    "mean_pressure": [
+      -0.19405521145466073
+    ],
+    "reynolds_covariance": [
+      [
+        [
+          0.9990968165161205,
+          -0.09027140901766761,
+          0.04737155286489307
+        ],
+        [
+          -0.09027140901766761,
+          0.6540106856476148,
+          -0.041277278261940935
+        ],
+        [
+          0.04737155286489307,
+          -0.041277278261940935,
+          0.006245121875257126
+        ]
+      ]
+    ],
+    "resolved_tke": [
+      0.8296763120194962
+    ],
+    "rms_velocity": [
+      [
+        0.9995483062444358,
+        0.8087092713995647,
+        0.07902608351207294
+      ]
+    ],
+    "mean_velocity_95_half_width": [
+      [
+        0.7065128314163016,
+        0.5785528439832914,
+        0.06966841305793986
+      ]
+    ],
+    "integral_time_seconds": [
+      [
+        22.961109963416934,
+        44.18469178268864,
+        49.39787047722641
+      ]
+    ],
+    "stationarity_relative_change": 0.9105596552998434,
+    "blocks": 8,
+    "warnings": [
+      "Fewer than 64 snapshots; turbulence statistics and uncertainty are poorly sampled",
+      "First/second-half mean change exceeds 5%; increase spin-up or averaging",
+      "Window shorter than 20 estimated integral times"
+    ],
+    "status": "insufficient-statistical-evidence",
+    "scope": "Resolved probe statistics; block interval is approximate and does not include grid or model error",
+    "start_time": 0.0,
+    "end_time": 354.7240053901061,
+    "absolute_start_seconds": 0.0,
+    "numerical_statuses": [
+      "within-tested-envelope"
+    ],
+    "physical_model_statuses": [
+      "unvalidated-neutral-external"
+    ]
+  },
+  "B / neighbourhood / sampling quality": {
+    "samples": 29,
+    "duration_seconds": 58.19690713431428,
+    "frame_interval_seconds": 2.078460969082653,
+    "mean_velocity": [
+      [
+        0.5365321687583265,
+        -0.19102309168123738,
+        -0.00042469668450990114
+      ]
+    ],
+    "mean_pressure": [
+      -7.87675154209137
+    ],
+    "reynolds_covariance": [
+      [
+        [
+          0.00410532045291294,
+          0.002514588419632444,
+          -6.994518213779388e-05
+        ],
+        [
+          0.002514588419632444,
+          0.029807414119706797,
+          0.0007726508552143069
+        ],
+        [
+          -6.994518213779388e-05,
+          0.0007726508552143069,
+          2.6788776889759262e-05
+        ]
+      ]
+    ],
+    "resolved_tke": [
+      0.01696976167475475
+    ],
+    "rms_velocity": [
+      [
+        0.06407277466219907,
+        0.17264823810194763,
+        0.005175787562271008
+      ]
+    ],
+    "mean_velocity_95_half_width": [
+      [
+        0.035790320184795464,
+        0.14969151266691771,
+        0.004493720741324951
+      ]
+    ],
+    "integral_time_seconds": [
+      [
+        2.3732886818667613,
+        6.576473722511783,
+        7.446155071593707
+      ]
+    ],
+    "stationarity_relative_change": 0.40784593236091427,
+    "blocks": 7,
+    "warnings": [
+      "Fewer than 64 snapshots; turbulence statistics and uncertainty are poorly sampled",
+      "First/second-half mean change exceeds 5%; increase spin-up or averaging",
+      "Fewer than eight time blocks for the approximate 95% mean interval",
+      "Window shorter than 20 estimated integral times"
+    ],
+    "status": "insufficient-statistical-evidence",
+    "scope": "Resolved probe statistics; block interval is approximate and does not include grid or model error",
+    "start_time": 0.0,
+    "end_time": 58.19690713431428,
+    "absolute_start_seconds": 188.44712786349388,
+    "numerical_statuses": [
+      "within-tested-envelope"
+    ],
+    "physical_model_statuses": [
+      "unvalidated-neutral-external"
+    ]
+  },
+  "C / whole pond / sampling quality": {
+    "samples": 31,
+    "duration_seconds": 7.794228634059948,
+    "frame_interval_seconds": 0.2598076211353316,
+    "mean_velocity": [
+      [
+        0.5439427725730404,
+        -0.12557594598300995,
+        -0.0026739502115355382
+      ]
+    ],
+    "mean_pressure": [
+      -10.234963047888971
+    ],
+    "reynolds_covariance": [
+      [
+        [
+          5.072257196206695e-06,
+          1.793545870285552e-05,
+          -4.6189839308906845e-07
+        ],
+        [
+          1.793545870285552e-05,
+          0.0003015028873701761,
+          -1.950322638756807e-06
+        ],
+        [
+          -4.6189839308906845e-07,
+          -1.950322638756807e-06,
+          5.4794555662465926e-08
+        ]
+      ]
+    ],
+    "resolved_tke": [
+      0.0001533149695610226
+    ],
+    "rms_velocity": [
+      [
+        0.0022521672220789236,
+        0.017363838497583883,
+        0.00023408236939689826
+      ]
+    ],
+    "mean_velocity_95_half_width": [
+      [
+        0.002184340343139342,
+        0.0156760965481689,
+        0.00020944428891763283
+      ]
+    ],
+    "integral_time_seconds": [
+      [
+        0.8710749376260052,
+        1.3640809567926875,
+        0.8453931745899237
+      ]
+    ],
+    "stationarity_relative_change": 0.05336464530553026,
+    "blocks": 7,
+    "warnings": [
+      "Fewer than 64 snapshots; turbulence statistics and uncertainty are poorly sampled",
+      "First/second-half mean change exceeds 5%; increase spin-up or averaging",
+      "Fewer than eight time blocks for the approximate 95% mean interval",
+      "Window shorter than 20 estimated integral times"
+    ],
+    "status": "insufficient-statistical-evidence",
+    "scope": "Resolved probe statistics; block interval is approximate and does not include grid or model error",
+    "start_time": 0.0,
+    "end_time": 7.794228634059948,
+    "absolute_start_seconds": 217.54558143065103,
+    "numerical_statuses": [
+      "within-tested-envelope"
+    ],
+    "physical_model_statuses": [
+      "unvalidated-neutral-external"
+    ]
+  }
+}
