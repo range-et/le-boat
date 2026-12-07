@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 Required Notice: Copyright 2026 range-et and contributors. Le Boat — https://github.com/range-et/le-boat. */
 html { scroll-padding-top: 110px; }
+img, svg, video { max-width: 100%; height: auto; }
 .site-header { height: auto; min-height: 72px; padding: var(--space-2) max(var(--space-3), calc((100% - 1280px) / 2)); flex-wrap: wrap; }
 .site-header .monad-header__name { font-size: var(--type-xl); font-weight: 500; margin-right: auto; }
 .site-header nav { display: flex; align-items: center; gap: var(--space-3); font-size: var(--type-sm); }
@@ -43,7 +44,8 @@ footer > span { margin-right: auto; }
 .document p, .document ul, .document ol { margin-bottom: var(--space-2); }
 .document p + p { margin-top: 0; }
 .document a, .document code { overflow-wrap: anywhere; }
-.document table { display: block; overflow: auto; border-collapse: collapse; font-size: var(--type-sm); margin-block: var(--space-3); }
+.document img { display: block; width: 100%; max-width: 100%; height: auto; margin-block: var(--space-4); border: 1px solid var(--strata-border-subtle); background: var(--strata-layer-01); }
+.document table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-collapse: collapse; font-size: var(--type-sm); margin-block: var(--space-3); }
 .document th, .document td { text-align: left; border: 1px solid var(--strata-border); padding: var(--space-2); min-width: 140px; vertical-align: top; }
 .document th { background: var(--strata-layer-02); font-weight: 500; }
 .document pre { margin-block: var(--space-3); }
@@ -63,6 +65,8 @@ footer > span { margin-right: auto; }
   .status-list > div { grid-template-columns: 125px 1fr; }
   .journal-list a { grid-template-columns: 1fr; }
   .journal-list a > span:last-child { grid-column: 1; }
+  .document { padding: var(--space-4) var(--space-2) var(--space-6); }
+  .document th, .document td { min-width: 96px; padding: var(--space-1) var(--space-2); }
   footer > span { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
