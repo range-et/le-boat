@@ -3,7 +3,7 @@
 ## Monad System
 
 Source: [range-et/monad_system](https://github.com/range-et/monad_system).
-Revision: `358d0559da407897957a5817b24f9ebd8774b791`.
+Revision: `dd6dd263c9cc2c8afc8d2575fcd61f0b3545c747`.
 License: [MIT](docs/assets/monad/LICENSE).
 
 The website includes unchanged copies of `build/monad.css` and `build/monad.js`.

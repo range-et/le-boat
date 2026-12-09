@@ -40,7 +40,7 @@ Physical tests will provide more information about the completed boat.
 
 The site uses [Monad System](https://github.com/range-et/monad_system) for its UI.
 The CSS, JavaScript and MIT license are stored in `docs/assets/monad/`.
-Vendored revision: [358d055](https://github.com/range-et/monad_system/tree/358d0559da407897957a5817b24f9ebd8774b791).
+Vendored revision: [dd6dd26](https://github.com/range-et/monad_system/tree/dd6dd263c9cc2c8afc8d2575fcd61f0b3545c747).
 Project CSS adds the page layout and responsive behaviour.
 
 For updates, copy both build files and the license from one upstream revision.
